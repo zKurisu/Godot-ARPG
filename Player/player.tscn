@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bd2atveijapvf"]
 
 [ext_resource type="Texture2D" uid="uid://erwx6186a0fu" path="res://Player/Sprites/ExamplePlayerSprite.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://bpfsq8a16iuqd" path="res://Player/Scripts/player_state_machine.gd" id="2_4ntmi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ijqy"]
 
@@ -144,3 +145,10 @@ hframes = 21
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=916552833]
 libraries/ = SubResource("AnimationLibrary_fhl08")
+
+[node name="StateMachine" type="Node" parent="." unique_id=282792407]
+script = ExtResource("2_4ntmi")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=576677904]
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=778691247]
