@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cee2ltmkj8swx" path="res://Player/Sprites/PlayerSprite02.png" id="2_k53q1"]
 [ext_resource type="Script" uid="uid://2xv4egc80gwc" path="res://Player/Scripts/state_idle.gd" id="4_gwnis"]
 [ext_resource type="Script" uid="uid://cqddw3ej0kyi2" path="res://Player/Scripts/state_walk.gd" id="5_k53q1"]
+[ext_resource type="Script" uid="uid://bvkk8ipt1curt" path="res://Player/Scripts/state_attack.gd" id="6_fhl08"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ijqy"]
 
@@ -212,5 +213,8 @@ script = ExtResource("4_gwnis")
 
 [node name="Walk" type="Node" parent="StateMachine" unique_id=778691247]
 script = ExtResource("5_k53q1")
+
+[node name="Attack" type="Node" parent="StateMachine" unique_id=539660432]
+script = ExtResource("6_fhl08")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=346245554]
