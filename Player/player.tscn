@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://ch08vlqyq446d" path="res://Player/Audio/SwordSwoosh.wav" id="8_od3ui"]
 [ext_resource type="Script" uid="uid://brh381xf2101f" path="res://Player/Scripts/player_interactions_host.gd" id="10_apopc"]
 [ext_resource type="Script" uid="uid://lrvt6oafsh8v" path="res://GeneralNodes/HurtBox/hurt_box.gd" id="10_x3vf3"]
+[ext_resource type="Script" uid="uid://cvs3phfeis4lq" path="res://Player/Scripts/player_camera.gd" id="11_5htga"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ijqy"]
 
@@ -540,6 +541,7 @@ attack_sound = ExtResource("8_od3ui")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=346245554]
 editor_draw_limits = true
+script = ExtResource("11_5htga")
 
 [node name="Audio" type="Node2D" parent="." unique_id=1449361779]
 
