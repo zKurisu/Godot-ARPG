@@ -75,6 +75,7 @@ func anim_direction() -> String:
 # could be negative
 func update_hp(delta: int) -> void:
 	hp = clampi(hp + delta, 0, max_hp)
+	PlayerHud.update_hp(hp, max_hp)
 
 
 func make_invulnerable(_duration: float) -> void:
