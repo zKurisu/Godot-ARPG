@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://bmdqymf1ds3us"
 [autoload]
 
 LevelManager="*uid://dgvhphproswlq"
+PlayerManager="*uid://dta8or1guxmd4"
 
 [display]
 

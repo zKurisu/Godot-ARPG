@@ -14,6 +14,7 @@ var direction: Vector2 = Vector2.ZERO
 
 
 func _ready():
+	PlayerManager.player = self
 	state_machine.Initialize(self)
 	pass
 

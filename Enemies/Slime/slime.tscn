@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://21t22vjvneei"]
 
 [ext_resource type="Texture2D" uid="uid://cwtkt6fjyvlwa" path="res://Enemies/Slime/Slime.png" id="1_byu67"]
+[ext_resource type="Script" uid="uid://gjrlbmbvmuya" path="res://Enemies/Scripts/enemy.gd" id="1_oij8y"]
 [ext_resource type="Texture2D" uid="uid://b8bduxd7punv5" path="res://Player/Sprites/Shadow.png" id="1_wwfkb"]
+[ext_resource type="Script" uid="uid://cbmu5ji3flur3" path="res://Enemies/Scripts/enemy_state_machine.gd" id="4_q0lue"]
+[ext_resource type="Script" uid="uid://c7mna6expc7i3" path="res://Enemies/Scripts/states/enemy_state_idle.gd" id="5_q0lue"]
+[ext_resource type="Script" uid="uid://dw2pxq5fl7l32" path="res://Enemies/Scripts/states/enemy_state_wander.gd" id="6_pg00x"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8ijqy"]
 radius = 6.0
@@ -222,6 +226,7 @@ _data = {
 [node name="Slime" type="CharacterBody2D" unique_id=1354598729]
 collision_layer = 256
 collision_mask = 16
+script = ExtResource("1_oij8y")
 
 [node name="ShadowSprite2D" type="Sprite2D" parent="." unique_id=74556387]
 modulate = Color(0.627451, 0.33333334, 0.18431373, 1)
@@ -242,3 +247,15 @@ shape = SubResource("CapsuleShape2D_8ijqy")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=685980968]
 libraries/ = SubResource("AnimationLibrary_oij8y")
 autoplay = &"idle_down"
+
+[node name="EnemyStateMachine" type="Node" parent="." unique_id=2083242808]
+script = ExtResource("4_q0lue")
+
+[node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=1974719295 node_paths=PackedStringArray("after_idle_state")]
+script = ExtResource("5_q0lue")
+after_idle_state = NodePath("../Wander")
+
+[node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=377543083 node_paths=PackedStringArray("next_state")]
+script = ExtResource("6_pg00x")
+state_animation_duration = 0.7
+next_state = NodePath("../Idle")

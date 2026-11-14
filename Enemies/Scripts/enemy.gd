@@ -16,11 +16,18 @@ var invulnerable: bool = false
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
 
-
 # @onready var hit_box: HitBox = $HitBox
-# @onready var state_machine: EnemyStateMachine = $EnemyStateMachine
+@onready var state_machine: EnemyStateMachine = $EnemyStateMachine
+
+
+func _ready():
+	state_machine.Initialize(self)
+	player = PlayerManager.player
+	pass
+
+
 ##
-func _process(delta):
+func _process(_delta):
 	pass
 
 
