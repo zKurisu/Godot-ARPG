@@ -14,6 +14,7 @@ var hp: int = 6
 var max_hp: int = 6
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var effect_animation_player: AnimationPlayer = $EffectAnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var state_machine: PlayerStateMachine = $StateMachine
 @onready var hurt_box: HurtBox = $HurtBox
@@ -23,6 +24,7 @@ func _ready():
 	PlayerManager.player = self
 	state_machine.initialize(self)
 	hurt_box.damaged.connect(_take_damage)
+	update_hp(99)
 	pass
 
 
@@ -70,13 +72,27 @@ func anim_direction() -> String:
 		return "side"
 
 
+# could be negative
 func update_hp(delta: int) -> void:
-	pass
+	hp = clampi(hp + delta, 0, max_hp)
 
 
-func make_invulnerable() -> void:
-	pass
+func make_invulnerable(_duration: float) -> void:
+	invulnerable = true
+	hurt_box.monitorable = false
+
+	await get_tree().create_timer(_duration).timeout
+
+	invulnerable = false
+	hurt_box.monitorable = true
 
 
 func _take_damage(hit_box: HitBox) -> void:
-	pass
+	if invulnerable == true:
+		return
+
+	update_hp(-hit_box.damage)
+	if hp > 0:
+		player_damaged.emit(hit_box)
+	else:
+		update_hp(99)

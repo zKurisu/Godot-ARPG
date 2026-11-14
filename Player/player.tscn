@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://ch08vlqyq446d" path="res://Player/Audio/SwordSwoosh.wav" id="8_od3ui"]
 [ext_resource type="Script" uid="uid://brh381xf2101f" path="res://Player/Scripts/player_interactions_host.gd" id="10_apopc"]
 [ext_resource type="Script" uid="uid://cvs3phfeis4lq" path="res://Player/Scripts/player_camera.gd" id="11_5htga"]
+[ext_resource type="Script" uid="uid://dia3syv2g3jv5" path="res://Player/Scripts/state_stun.gd" id="11_dkpta"]
 [ext_resource type="PackedScene" uid="uid://chqll71vii5yb" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="13_p5o4e"]
 [ext_resource type="AudioStream" uid="uid://ycss18xxpr17" path="res://Player/Audio/hit_player.wav" id="14_gu6f8"]
 
@@ -657,6 +658,9 @@ script = ExtResource("5_k53q1")
 [node name="Attack" type="Node" parent="StateMachine" unique_id=539660432]
 script = ExtResource("6_fhl08")
 attack_sound = ExtResource("8_od3ui")
+
+[node name="Stun" type="Node" parent="StateMachine" unique_id=583612619]
+script = ExtResource("11_dkpta")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=346245554]
 editor_draw_limits = true
