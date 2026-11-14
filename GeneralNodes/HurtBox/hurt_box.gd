@@ -1,14 +1,9 @@
 class_name HurtBox
 extends Area2D
 
-@export var damage: int = 1
+signal damaged(damage: int)
 
 
-func _ready():
-	area_entered.connect(area_enter)
-	pass
-
-
-func area_enter(a: Area2D) -> void:
-	if a is HitBox:
-		a.take_damage(damage)
+func take_damage(damage: int) -> void:
+	print("TakeDamage: ", damage)
+	damaged.emit(damage)

@@ -6,11 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://0ubew8h45od7" path="res://Player/Sprites/AttackSprite01.png" id="3_vtle1"]
 [ext_resource type="Texture2D" uid="uid://b8bduxd7punv5" path="res://Player/Sprites/Shadow.png" id="4_00tjw"]
 [ext_resource type="Script" uid="uid://2xv4egc80gwc" path="res://Player/Scripts/state_idle.gd" id="4_gwnis"]
+[ext_resource type="PackedScene" uid="uid://xjojbl1e3882" path="res://GeneralNodes/HitBox/hit_box.tscn" id="5_5htga"]
 [ext_resource type="Script" uid="uid://cqddw3ej0kyi2" path="res://Player/Scripts/state_walk.gd" id="5_k53q1"]
 [ext_resource type="Script" uid="uid://bvkk8ipt1curt" path="res://Player/Scripts/state_attack.gd" id="6_fhl08"]
 [ext_resource type="AudioStream" uid="uid://ch08vlqyq446d" path="res://Player/Audio/SwordSwoosh.wav" id="8_od3ui"]
 [ext_resource type="Script" uid="uid://brh381xf2101f" path="res://Player/Scripts/player_interactions_host.gd" id="10_apopc"]
-[ext_resource type="Script" uid="uid://lrvt6oafsh8v" path="res://GeneralNodes/HurtBox/hurt_box.gd" id="10_x3vf3"]
 [ext_resource type="Script" uid="uid://cvs3phfeis4lq" path="res://Player/Scripts/player_camera.gd" id="11_5htga"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ijqy"]
@@ -264,18 +264,6 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/AttackHurtBox:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 22)]
-}
 
 [sub_resource type="Animation" id="Animation_od3ui"]
 resource_name = "attack_down"
@@ -291,18 +279,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [21, 23]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/AttackHurtBox:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 15), Vector2(0, 22)]
 }
 
 [sub_resource type="Animation" id="Animation_00tjw"]
@@ -320,18 +296,6 @@ tracks/0/keys = {
 "update": 0,
 "values": [27, 29]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/AttackHurtBox:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 15), Vector2(15, 0)]
-}
 
 [sub_resource type="Animation" id="Animation_x3vf3"]
 resource_name = "attack_up"
@@ -347,18 +311,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [24, 26]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Sprite2D/AttackHurtBox:position")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 15), Vector2(0, -12)]
 }
 
 [sub_resource type="Animation" id="Animation_4ntmi"]
@@ -508,18 +460,11 @@ show_behind_parent = true
 position = Vector2(0, 20)
 texture = ExtResource("4_00tjw")
 
-[node name="AttackHurtBox" type="Area2D" parent="Sprite2D" unique_id=1834469636]
+[node name="AttackHitBox" parent="Sprite2D" unique_id=191391595 instance=ExtResource("5_5htga")]
 unique_name_in_owner = true
-position = Vector2(0, 22)
-collision_layer = 0
-collision_mask = 256
-monitoring = false
-monitorable = false
-script = ExtResource("10_x3vf3")
-metadata/_custom_type_script = "uid://lrvt6oafsh8v"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/AttackHurtBox" unique_id=143877830]
-position = Vector2(1, -6)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/AttackHitBox" unique_id=143877830]
+position = Vector2(1, 16)
 shape = SubResource("CircleShape2D_h08pt")
 debug_color = Color(0.9337528, 0.19644475, 0.43053687, 0.41960785)
 

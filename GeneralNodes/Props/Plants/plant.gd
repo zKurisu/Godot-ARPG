@@ -3,7 +3,7 @@ extends Node2D
 
 
 func _ready():
-	$HitBox.damaged.connect(take_damage)
+	$HurtBox.damaged.connect(take_damage)
 
 
 func take_damage(_damage: int) -> void:

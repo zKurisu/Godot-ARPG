@@ -11,7 +11,7 @@ var attacking: bool = false
 @onready var audio: AudioStreamPlayer2D = $"../../Audio/AudioStreamPlayer2D"
 @onready var idle: State = $"../Idle"
 @onready var walk: State = $"../Walk"
-@onready var hurt_box: HurtBox = %AttackHurtBox
+@onready var hit_box: HitBox = %AttackHitBox
 
 
 ## What happens when the player enters this State?
@@ -26,7 +26,7 @@ func enter() -> void:
 	audio.play()
 
 	await get_tree().create_timer(0.075).timeout
-	hurt_box.monitoring = true
+	hit_box.monitoring = true
 	pass
 
 
@@ -34,7 +34,7 @@ func enter() -> void:
 func exit() -> void:
 	animation_player.animation_finished.disconnect(end_attack)
 	attacking = false
-	hurt_box.monitoring = false
+	hit_box.monitoring = false
 	pass
 
 
