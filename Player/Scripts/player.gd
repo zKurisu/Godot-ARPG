@@ -2,20 +2,27 @@ class_name Player
 extends CharacterBody2D
 
 signal direction_changed(new_direction: Vector2)
+signal player_damaged(hurt_box: HurtBox)
 
 const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
 
 var cardinal_direction: Vector2 = Vector2.DOWN
 var direction: Vector2 = Vector2.ZERO
 
+var invulnerable: bool = false
+var hp: int = 6
+var max_hp: int = 6
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var state_machine: PlayerStateMachine = $StateMachine
+@onready var hurt_box: HurtBox = $HurtBox
 
 
 func _ready():
 	PlayerManager.player = self
 	state_machine.initialize(self)
+	hurt_box.damaged.connect(_take_damage)
 	pass
 
 
@@ -61,3 +68,15 @@ func anim_direction() -> String:
 		return "up"
 	else:
 		return "side"
+
+
+func update_hp(delta: int) -> void:
+	pass
+
+
+func make_invulnerable() -> void:
+	pass
+
+
+func _take_damage(hit_box: HitBox) -> void:
+	pass
