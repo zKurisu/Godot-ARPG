@@ -539,6 +539,7 @@ script = ExtResource("6_fhl08")
 attack_sound = ExtResource("8_od3ui")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=346245554]
+editor_draw_limits = true
 
 [node name="Audio" type="Node2D" parent="." unique_id=1449361779]
 
