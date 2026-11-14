@@ -6,5 +6,5 @@ func _ready():
 	$HurtBox.damaged.connect(take_damage)
 
 
-func take_damage(_damage: int) -> void:
+func take_damage(hit_box: HitBox) -> void:
 	queue_free()

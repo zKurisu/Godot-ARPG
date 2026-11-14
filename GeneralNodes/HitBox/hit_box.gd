@@ -11,4 +11,4 @@ func _ready():
 
 func area_enter(a: Area2D) -> void:
 	if a is HurtBox:
-		a.take_damage(damage)
+		a.take_damage(self)

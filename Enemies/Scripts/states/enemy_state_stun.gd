@@ -9,6 +9,7 @@ extends EnemyState
 @export_category("AI")
 @export var next_state: EnemyState
 
+var _damage_position: Vector2
 var _direction: Vector2
 var _animation_finished: bool = false
 
@@ -24,7 +25,7 @@ func enter() -> void:
 	enemy.invulnerable = true
 	_animation_finished = false
 
-	_direction = enemy.global_position.direction_to(enemy.player.global_position)
+	_direction = enemy.global_position.direction_to(_damage_position)
 
 	enemy.set_direction(_direction)
 	enemy.velocity = _direction * -knockback_speed
@@ -55,7 +56,8 @@ func physics(_delta: float) -> EnemyState:
 
 
 ## No need for input handle
-func _on_enemy_damaged() -> void:
+func _on_enemy_damaged(hit_box: HitBox) -> void:
+	_damage_position = hit_box.global_position
 	state_machine.change_state(self)
 
 

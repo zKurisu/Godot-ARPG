@@ -2,8 +2,8 @@ class_name Enemy
 extends CharacterBody2D
 
 signal direction_changed(new_dir: Vector2)
-signal enemy_damaged()
-signal enemy_destroyed()
+signal enemy_damaged(hit_box: HitBox)
+signal enemy_destroyed(hit_box: HitBox)
 
 const DIR_4 = [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]
 
@@ -73,13 +73,13 @@ func anim_direction() -> String:
 		return "side"
 
 
-func _take_damage(damage: int) -> void:
+func _take_damage(hit_box: HitBox) -> void:
 	if invulnerable == true:
 		return
 
-	hp -= damage
+	hp -= hit_box.damage
 
 	if hp > 0:
-		enemy_damaged.emit()
+		enemy_damaged.emit(hit_box)
 	else:
-		enemy_destroyed.emit()
+		enemy_destroyed.emit(hit_box)
