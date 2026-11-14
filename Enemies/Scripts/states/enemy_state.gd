@@ -8,26 +8,26 @@ var state_machine: EnemyStateMachine
 
 
 ## What happens when we initialize this State?
-func Initialize() -> void:
+func initialize() -> void:
 	pass
 
 
 ## What happens when the enemy enters this State?
-func Enter() -> void:
+func enter() -> void:
 	pass
 
 
 ## What happens when the enemy exits this State?
-func Exit() -> void:
+func exit() -> void:
 	pass
 
 
 ## What happens during the _process update in this State?
-func Process(_delta: float) -> EnemyState:
+func process(_delta: float) -> EnemyState:
 	return null
 
 
 ## What happens during the _physics_process update in this State?
-func Physics(_delta: float) -> EnemyState:
+func physics(_delta: float) -> EnemyState:
 	return null
 ## No need for input handle

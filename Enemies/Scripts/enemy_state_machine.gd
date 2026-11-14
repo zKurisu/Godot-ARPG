@@ -12,16 +12,16 @@ func _ready():
 
 
 func _process(_delta):
-	ChangeState(current_state.Process(_delta))
+	change_state(current_state.process(_delta))
 	pass
 
 
 func _physics_process(_delta):
-	ChangeState(current_state.Physics(_delta))
+	change_state(current_state.physics(_delta))
 	pass
 
 
-func Initialize(_enemy: Enemy) -> void:
+func initialize(_enemy: Enemy) -> void:
 	states = []
 
 	for c in get_children():
@@ -31,22 +31,21 @@ func Initialize(_enemy: Enemy) -> void:
 	for s in states:
 		s.enemy = _enemy
 		s.state_machine = self
-		s.Initialize()
+		s.initialize()
 
 	if states.size() > 0:
-		ChangeState(states[0])
+		change_state(states[0])
 		process_mode = Node.PROCESS_MODE_INHERIT
 	pass
 
 
-func ChangeState(new_state: EnemyState) -> void:
+func change_state(new_state: EnemyState) -> void:
 	if new_state == null || current_state == new_state:
 		return
 
 	if current_state:
-		current_state.Exit()
+		current_state.exit()
 
 	prev_state = current_state
 	current_state = new_state
-	print(current_state)
-	current_state.Enter()
+	current_state.enter()

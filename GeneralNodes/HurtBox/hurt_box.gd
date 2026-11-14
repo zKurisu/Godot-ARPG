@@ -5,10 +5,10 @@ extends Area2D
 
 
 func _ready():
-	area_entered.connect(AreaEntered)
+	area_entered.connect(area_enter)
 	pass
 
 
-func AreaEntered(a: Area2D) -> void:
+func area_enter(a: Area2D) -> void:
 	if a is HitBox:
-		a.TakeDamage(damage)
+		a.take_damage(damage)

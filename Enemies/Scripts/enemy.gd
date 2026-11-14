@@ -21,7 +21,7 @@ var invulnerable: bool = false
 
 
 func _ready():
-	state_machine.Initialize(self)
+	state_machine.initialize(self)
 	player = PlayerManager.player
 	pass
 
@@ -35,7 +35,7 @@ func _physics_process(_delta):
 	move_and_slide()
 
 
-func SetDirection(_new_direction: Vector2) -> bool:
+func set_direction(_new_direction: Vector2) -> bool:
 	direction = _new_direction
 	if direction == Vector2.ZERO:
 		return false
@@ -58,11 +58,11 @@ func SetDirection(_new_direction: Vector2) -> bool:
 	return true
 
 
-func UpdateAnimation(state: String) -> void:
-	animation_player.play(state + "_" + AnimDirection())
+func update_animation(state: String) -> void:
+	animation_player.play(state + "_" + anim_direction())
 
 
-func AnimDirection() -> String:
+func anim_direction() -> String:
 	if cardinal_direction == Vector2.DOWN:
 		return "down"
 	elif cardinal_direction == Vector2.UP:

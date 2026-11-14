@@ -257,5 +257,6 @@ after_idle_state = NodePath("../Wander")
 
 [node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=377543083 node_paths=PackedStringArray("next_state")]
 script = ExtResource("6_pg00x")
+wander_speed = 40.0
 state_animation_duration = 0.7
 next_state = NodePath("../Idle")
