@@ -762,7 +762,7 @@ script = ExtResource("4_q0lue")
 
 [node name="Idle" type="Node" parent="EnemyStateMachine" unique_id=1974719295 node_paths=PackedStringArray("next_state")]
 script = ExtResource("5_q0lue")
-next_state = NodePath(".")
+next_state = NodePath("../Wander")
 
 [node name="Wander" type="Node" parent="EnemyStateMachine" unique_id=377543083 node_paths=PackedStringArray("next_state")]
 script = ExtResource("6_pg00x")
