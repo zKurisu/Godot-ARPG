@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://pjosmpssrg55" path="res://TileMaps/grass_01.tscn" id="1_u4p58"]
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="2_diysa"]
 [ext_resource type="PackedScene" uid="uid://21t22vjvneei" path="res://Enemies/Slime/slime.tscn" id="3_ryupc"]
+[ext_resource type="PackedScene" uid="uid://c8vv686s1e0db" path="res://Levels/level_transition.tscn" id="5_koc1c"]
 
 [node name="03" type="Node2D" unique_id=1738724135]
 script = ExtResource("1_ryupc")
@@ -22,3 +23,8 @@ position = Vector2(335, 111)
 
 [node name="Slime3" parent="." unique_id=1762943940 instance=ExtResource("3_ryupc")]
 position = Vector2(128, 70)
+
+[node name="LevelTransition" parent="." unique_id=1784235356 instance=ExtResource("5_koc1c")]
+position = Vector2(-32, 192)
+level = "uid://i0eupp3rpy7u"
+size = 4
