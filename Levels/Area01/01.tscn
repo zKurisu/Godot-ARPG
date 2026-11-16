@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://d0qvih0usgnvp" path="res://Items/stone.tres" id="8_an23e"]
 [ext_resource type="Resource" uid="uid://dsjot8ebsf5se" path="res://Items/apple.tres" id="9_b60gt"]
 [ext_resource type="PackedScene" uid="uid://n40hgmqokliv" path="res://Interactables/TreasureChest/treasure-chest.tscn" id="10_f2d14"]
+[ext_resource type="PackedScene" uid="uid://dgwbjiph282" path="res://Enemies/Goblin/goblin.tscn" id="11_an23e"]
 
 [node name="01" type="Node2D" unique_id=535235156]
 script = ExtResource("1_22ele")
@@ -60,3 +61,6 @@ quantity = 10
 position = Vector2(370, 118)
 item_data = ExtResource("8_an23e")
 quantity = 50
+
+[node name="Goblin" parent="." unique_id=1354598729 instance=ExtResource("11_an23e")]
+position = Vector2(215, 215)
