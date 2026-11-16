@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://8qgcg0rmriho" path="res://Items/gem.tres" id="6_b60gt"]
 [ext_resource type="Resource" uid="uid://b1y2o87cmew1w" path="res://Items/potion.tres" id="7_f2d14"]
 [ext_resource type="Resource" uid="uid://d0qvih0usgnvp" path="res://Items/stone.tres" id="8_an23e"]
+[ext_resource type="Resource" uid="uid://dsjot8ebsf5se" path="res://Items/apple.tres" id="9_b60gt"]
 
 [node name="01" type="Node2D" unique_id=535235156]
 script = ExtResource("1_22ele")
@@ -40,3 +41,7 @@ item_data = ExtResource("7_f2d14")
 [node name="ItemPickup3" parent="." unique_id=1383229622 instance=ExtResource("5_th3kk")]
 position = Vector2(151, 142)
 item_data = ExtResource("8_an23e")
+
+[node name="ItemPickup4" parent="." unique_id=1764218085 instance=ExtResource("5_th3kk")]
+position = Vector2(158, 188)
+item_data = ExtResource("9_b60gt")
