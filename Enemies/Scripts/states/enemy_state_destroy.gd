@@ -70,9 +70,10 @@ func drop_items() -> void:
 				var drop_item: ItemPickup = PICKUP.instantiate()
 				drop_item.item_data = drops[i].item
 				enemy.get_parent().call_deferred("add_child", drop_item)
-				drop_item.global_position = enemy.global_position + Vector2(
-					randf() * 16,
-					randf() * 16,
+				drop_item.global_position = enemy.global_position
+				drop_item.velocity = enemy.velocity.rotated(randf_range(-1.5, 1.5)) * randf_range(
+					0.9,
+					1.5,
 				)
 
 
