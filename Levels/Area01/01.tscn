@@ -49,9 +49,14 @@ item_data = ExtResource("9_b60gt")
 
 [node name="TreasureChest" parent="." unique_id=1210831133 instance=ExtResource("10_f2d14")]
 position = Vector2(243, 118)
+item_data = ExtResource("7_f2d14")
 
 [node name="TreasureChest2" parent="." unique_id=1882713256 instance=ExtResource("10_f2d14")]
 position = Vector2(303, 118)
+item_data = ExtResource("6_b60gt")
+quantity = 10
 
 [node name="TreasureChest3" parent="." unique_id=227156233 instance=ExtResource("10_f2d14")]
 position = Vector2(370, 118)
+item_data = ExtResource("8_an23e")
+quantity = 50
