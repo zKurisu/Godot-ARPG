@@ -43,3 +43,22 @@ func slot_changed() -> void:
 				var index = slots.find(s)
 				slots[index] = null
 				emit_changed()
+
+
+## Gather the inventory into an array
+func get_save_data() -> Array:
+	var item_save: Array = []
+	for i in slots.size():
+		item_save.append(item_to_save(slots[i]))
+	return item_save
+
+
+## Convert each inventory item into dictionary
+func item_to_save(slot: SlotData) -> Dictionary:
+	var result = { resource_path = "", quantity = 0 }
+	if slot != null:
+		result.quantity = slot.quantity
+		if slot.item_data != null:
+			result.resource_path = slot.item_data.resource_path
+
+	return result

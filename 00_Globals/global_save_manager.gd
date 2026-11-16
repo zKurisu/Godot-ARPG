@@ -17,6 +17,7 @@ var current_save: Dictionary = {
 func save_game() -> void:
 	update_player_date()
 	update_scene_path()
+	update_item_data()
 	var file := FileAccess.open(SAVE_PATH + "save.sav", FileAccess.WRITE)
 	var save_json = JSON.stringify(current_save)
 	file.store_line(save_json)
@@ -60,3 +61,7 @@ func update_scene_path() -> void:
 			p = c.scene_file_path
 			break
 	current_save.scene_path = p
+
+
+func update_item_data() -> void:
+	current_save.items = PlayerManager.INVENTORY_DATA.get_save_data()
