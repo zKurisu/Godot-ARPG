@@ -1,7 +1,15 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b1y2o87cmew1w"]
 
 [ext_resource type="Script" uid="uid://dk26mo3s51sr3" path="res://Items/Scripts/item_data.gd" id="1_hw0jr"]
+[ext_resource type="Script" uid="uid://bgk87qosfg66m" path="res://Items/item_effects/item_effect.gd" id="1_pw2eo"]
 [ext_resource type="Texture2D" uid="uid://xv7vbfodkwkx" path="res://Items/Sprites/items.png" id="2_5vqjr"]
+[ext_resource type="Script" uid="uid://6sufqr84ar8a" path="res://Items/item_effects/item_effect_heal.gd" id="2_yhh2t"]
+[ext_resource type="AudioStream" uid="uid://cgnfod0x153ex" path="res://Items/item_effects/hp-up.wav" id="3_cvo6j"]
+
+[sub_resource type="Resource" id="Resource_6sq6v"]
+script = ExtResource("2_yhh2t")
+audio = ExtResource("3_cvo6j")
+metadata/_custom_type_script = "uid://6sufqr84ar8a"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yq8b3"]
 atlas = ExtResource("2_5vqjr")
@@ -12,4 +20,5 @@ script = ExtResource("1_hw0jr")
 name = "Potion"
 description = "This red drink restores your health!"
 texture = SubResource("AtlasTexture_yq8b3")
+effects = Array[ExtResource("1_pw2eo")]([SubResource("Resource_6sq6v")])
 metadata/_custom_type_script = "uid://dk26mo3s51sr3"

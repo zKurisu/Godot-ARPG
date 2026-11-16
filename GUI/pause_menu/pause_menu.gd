@@ -5,6 +5,7 @@ signal hidden
 
 var is_paused: bool = false
 
+@onready var audio_stream_player: AudioStreamPlayer2D = $Control/AudioStreamPlayer2D
 @onready var button_save: Button = $Control/HBoxContainer/Button_Save
 @onready var button_load: Button = $Control/HBoxContainer/Button_Load
 @onready var item_description: Label = $Control/ItemDescription
@@ -43,6 +44,11 @@ func hide_pause_menu() -> void:
 func update_item_description(new_text: String) -> void:
 	item_description.text = new_text
 	pass
+
+
+func play_audio(audio: AudioStream) -> void:
+	audio_stream_player.stream = audio
+	audio_stream_player.play()
 
 
 func _on_save_pressed() -> void:
