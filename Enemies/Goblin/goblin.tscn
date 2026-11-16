@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://cgmxb6oe4tscy" path="res://Enemies/Scripts/states/enemy_state_stun.gd" id="11_a1tsi"]
 [ext_resource type="Script" uid="uid://d3w8gtc5e0dop" path="res://Enemies/Scripts/states/enemy_state_destroy.gd" id="12_ad7vh"]
 [ext_resource type="Script" uid="uid://b5hmgcv8b3rue" path="res://Enemies/Scripts/drop_data.gd" id="13_ys2o2"]
+[ext_resource type="PackedScene" uid="uid://bc18ui4nh8hli" path="res://Enemies/vision_area.tscn" id="14_3xcr1"]
 [ext_resource type="Resource" uid="uid://8qgcg0rmriho" path="res://Items/gem.tres" id="14_t3vbn"]
 [ext_resource type="Resource" uid="uid://dsjot8ebsf5se" path="res://Items/apple.tres" id="15_j3imk"]
 
@@ -782,3 +783,9 @@ hframes = 6
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="DestroyEffectSprite" unique_id=1060391427]
 libraries/ = SubResource("AnimationLibrary_t1krp")
+
+[node name="VisionArea" parent="." unique_id=255772816 instance=ExtResource("14_3xcr1")]
+position = Vector2(0, -8)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="VisionArea" unique_id=794999783]
+polygon = PackedVector2Array(-16, 0, 16, 0, 128, 128, -128, 128)
