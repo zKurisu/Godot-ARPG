@@ -26,7 +26,8 @@ func enter() -> void:
 	audio.play()
 
 	await get_tree().create_timer(0.075).timeout
-	hit_box.monitoring = true
+	if attacking:
+		hit_box.monitoring = true
 	pass
 
 
