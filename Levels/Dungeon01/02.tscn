@@ -5,8 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="2_etfpf"]
 [ext_resource type="PackedScene" uid="uid://c8vv686s1e0db" path="res://Levels/level_transition.tscn" id="3_uxhjo"]
 [ext_resource type="PackedScene" uid="uid://c8wcg7eoiw2p7" path="res://Interactables/dungeon/locked_door.tscn" id="5_2wffi"]
-[ext_resource type="PackedScene" uid="uid://dl5vcyjj1xbno" path="res://Items/item_pickup/item_pickup.tscn" id="6_3jn7v"]
-[ext_resource type="Resource" uid="uid://drbmxi5qakx1o" path="res://Items/key_dungeon.tres" id="7_m2303"]
 
 [node name="02" type="Node2D" unique_id=859120004]
 script = ExtResource("1_t4df7")
@@ -19,7 +17,7 @@ tile_map_data = PackedByteArray("AAABAP//AAAHAAMAAAABAAAAAAAHAAQAAAACAP//AAAIAAM
 position = Vector2(284, 92)
 
 [node name="LockedDoor" parent="." unique_id=54881921 instance=ExtResource("5_2wffi")]
-position = Vector2(258, -134)
+position = Vector2(256, -132)
 
 [node name="LevelTransition" parent="." unique_id=1784235356 instance=ExtResource("3_uxhjo")]
 position = Vector2(288, 272)
@@ -36,7 +34,3 @@ side = 1
 position = Vector2(287, -149)
 level = "uid://djaa2b84qk6o1"
 side = 2
-
-[node name="ItemPickup" parent="." unique_id=1593202554 instance=ExtResource("6_3jn7v")]
-position = Vector2(195, 53)
-item_data = ExtResource("7_m2303")
