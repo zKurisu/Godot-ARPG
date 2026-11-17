@@ -28,7 +28,7 @@ side = 3
 
 [node name="LevelTransition2" parent="." unique_id=1185084094 instance=ExtResource("4_ux7ia")]
 position = Vector2(318, 45)
-level = "uid://i0eupp3rpy7u"
+level = "uid://dol1vmu5qfsat"
 side = 2
 
 [node name="PressurePlate" parent="." unique_id=1746008 instance=ExtResource("5_swvnj")]
