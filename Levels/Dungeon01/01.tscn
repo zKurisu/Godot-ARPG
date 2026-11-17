@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://b5uxqkadlp5ta" path="res://TileMaps/dungeon_01.tscn" id="1_1jxiy"]
 [ext_resource type="Script" uid="uid://8spfp00ltn64" path="res://Levels/Scripts/level.gd" id="1_2la2r"]
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="2_2la2r"]
+[ext_resource type="PackedScene" uid="uid://c8vv686s1e0db" path="res://Levels/level_transition.tscn" id="4_ux7ia"]
 
 [node name="01" type="Node2D" unique_id=1314126888]
 script = ExtResource("1_2la2r")
@@ -12,3 +13,11 @@ tile_map_data = PackedByteArray("AAAAAP//AAAJAAAAAAAAAAAAAAAJAAMAAAAAAAEAAAAJAAI
 
 [node name="PlayerSpawn" parent="." unique_id=1338848464 instance=ExtResource("2_2la2r")]
 position = Vector2(202, 173)
+
+[node name="LevelTransition" parent="." unique_id=1784235356 instance=ExtResource("4_ux7ia")]
+position = Vector2(320, 367)
+level = "uid://i0eupp3rpy7u"
+target_transition_area = "LevelTransition3"
+center_player = true
+size = 3
+side = 3
