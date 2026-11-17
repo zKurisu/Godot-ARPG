@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://dia3syv2g3jv5" path="res://Player/Scripts/state_stun.gd" id="11_dkpta"]
 [ext_resource type="PackedScene" uid="uid://chqll71vii5yb" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="13_p5o4e"]
 [ext_resource type="AudioStream" uid="uid://ycss18xxpr17" path="res://Player/Audio/hit_player.wav" id="14_gu6f8"]
+[ext_resource type="Script" uid="uid://pocmmd1m5ww7" path="res://Player/Scripts/push_area.gd" id="14_lfmf2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ijqy"]
 
@@ -533,6 +534,9 @@ _data = {
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ijqy"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dkpta"]
+size = Vector2(20, 14)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_pg65c"]
 radius = 13.0
 
@@ -613,7 +617,6 @@ script = ExtResource("1_btcbx")
 shape = SubResource("CircleShape2D_8ijqy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=37004885]
-z_index = 1
 position = Vector2(0, -20)
 texture = ExtResource("2_k53q1")
 hframes = 16
@@ -686,6 +689,18 @@ monitoring = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/Area2D" unique_id=1382025501]
 shape = SubResource("RectangleShape2D_8ijqy")
 debug_color = Color(0.09803922, 0.76862746, 0.19215687, 0.5019608)
+
+[node name="PushArea" type="Area2D" parent="Interactions" unique_id=1911125631]
+position = Vector2(0, 6)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("14_lfmf2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactions/PushArea" unique_id=1439869973]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_dkpta")
+debug_color = Color(0.67925894, 0.5376042, 0.99992865, 0.5019608)
 
 [node name="HurtBox" parent="." unique_id=241183160 instance=ExtResource("13_p5o4e")]
 
