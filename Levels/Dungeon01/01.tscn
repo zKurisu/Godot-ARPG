@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://8spfp00ltn64" path="res://Levels/Scripts/level.gd" id="1_2la2r"]
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="2_2la2r"]
 [ext_resource type="PackedScene" uid="uid://c8vv686s1e0db" path="res://Levels/level_transition.tscn" id="4_ux7ia"]
+[ext_resource type="PackedScene" uid="uid://c04y20xn0hr4k" path="res://Interactables/dungeon/pressure_plate.tscn" id="5_swvnj"]
 
 [node name="01" type="Node2D" unique_id=1314126888]
 script = ExtResource("1_2la2r")
@@ -21,3 +22,6 @@ target_transition_area = "LevelTransition3"
 center_player = true
 size = 3
 side = 3
+
+[node name="PressurePlate" parent="." unique_id=1746008 instance=ExtResource("5_swvnj")]
+position = Vector2(321, 160)

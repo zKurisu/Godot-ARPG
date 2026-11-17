@@ -613,6 +613,7 @@ script = ExtResource("1_btcbx")
 shape = SubResource("CircleShape2D_8ijqy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=37004885]
+z_index = 1
 position = Vector2(0, -20)
 texture = ExtResource("2_k53q1")
 hframes = 16
