@@ -8,7 +8,7 @@ func _ready():
 
 func get_tilemap_bounds() -> Array[Vector2]: # -> bounds
 	var bounds: Array[Vector2] = []
-	bounds.append(Vector2(get_used_rect().position * rendering_quadrant_size))
-	bounds.append(Vector2(get_used_rect().end * rendering_quadrant_size))
+	bounds.append(Vector2(get_used_rect().position * tile_set.tile_size))
+	bounds.append(Vector2(get_used_rect().end * tile_set.tile_size))
 
 	return bounds

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ctgy1ie1ucvdn" path="res://TileMaps/Sprites/Grass-01.png" id="1_vhgim"]
 [ext_resource type="Script" uid="uid://brmpq50gqrrxy" path="res://TileMaps/level_tile_map.gd" id="2_kgv6w"]
+[ext_resource type="Texture2D" uid="uid://fsaf6c7lyvty" path="res://TileMaps/Sprites/dungeon_entrance.png" id="2_pv5p4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_kgv6w"]
 texture = ExtResource("1_vhgim")
@@ -464,6 +465,19 @@ texture_region_size = Vector2i(32, 32)
 14:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -16, -16, -16, -16, 16, 7, 12)
 15:7/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mf5wf"]
+texture = ExtResource("2_pv5p4")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_8hgrx"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 16
@@ -472,6 +486,7 @@ terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Path"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_kgv6w")
+sources/1 = SubResource("TileSetAtlasSource_mf5wf")
 
 [node name="Grass-01" type="TileMapLayer" unique_id=744121813]
 z_index = -1
