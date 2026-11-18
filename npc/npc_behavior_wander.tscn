@@ -2,5 +2,11 @@
 
 [ext_resource type="Script" uid="uid://wss4eaafleoh" path="res://npc/scripts/npc_behavior_wander.gd" id="1_h0y2q"]
 
-[node name="NpcBehaviorWander" type="Node2D" unique_id=1105951009]
+[sub_resource type="CircleShape2D" id="CircleShape2D_8ijqy"]
+
+[node name="NpcWanderBehavior" type="Node2D" unique_id=1105951009]
 script = ExtResource("1_h0y2q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1653919022]
+shape = SubResource("CircleShape2D_8ijqy")
+debug_color = Color(0.6892275, 0.47348028, 0.061666943, 0.41960785)

@@ -11,6 +11,7 @@ signal do_behavior_enabled
 var state: String = "idle"
 var direction: Vector2 = Vector2.DOWN
 var direction_name: String = "down"
+var do_behavior: bool = true
 
 @onready var animation: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
@@ -21,6 +22,7 @@ func _ready() -> void:
 	setup_npc()
 	if Engine.is_editor_hint():
 		return
+	do_behavior_enabled.emit()
 	pass
 
 
