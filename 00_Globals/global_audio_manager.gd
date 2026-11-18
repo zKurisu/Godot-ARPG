@@ -5,7 +5,7 @@ var current_music_player: int = 0
 var music_players: Array[AudioStreamPlayer] = []
 var music_bus: String = "Music"
 
-var music_fade_duration: float = 0.5
+var music_fade_duration: float = 1.0
 
 
 func _ready() -> void:
@@ -15,12 +15,39 @@ func _ready() -> void:
 		add_child(audio_player)
 		audio_player.bus = music_bus
 		music_players.append(audio_player)
+		audio_player.volume_db = -40
 	pass
 
 
 func play_music(_audio: AudioStream) -> void:
 	if _audio == music_players[current_music_player].stream:
 		return
+	elif _audio == null:
+		return
 
-	music_players[current_music_player].stream = _audio
-	music_players[current_music_player].play(0)
+	current_music_player += 1
+	if current_music_player > 1:
+		current_music_player = 0
+
+	var current_player: AudioStreamPlayer = music_players[current_music_player]
+	current_player.stream = _audio
+	play_and_fade_in(current_player)
+
+	var old_player = music_players[1]
+	if current_music_player == 1:
+		old_player = music_players[0]
+
+	fade_out_and_stop(old_player)
+
+
+func play_and_fade_in(audio_player: AudioStreamPlayer) -> void:
+	audio_player.play()
+	var tween: Tween = create_tween()
+	tween.tween_property(audio_player, 'volume_db', 0, music_fade_duration)
+
+
+func fade_out_and_stop(audio_player: AudioStreamPlayer) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(audio_player, 'volume_db', -40, music_fade_duration)
+	await tween.finished
+	audio_player.stop()
