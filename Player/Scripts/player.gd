@@ -18,6 +18,7 @@ var max_hp: int = 6
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var state_machine: PlayerStateMachine = $StateMachine
 @onready var hurt_box: HurtBox = $HurtBox
+@onready var audio: AudioStreamPlayer2D = $Audio/AudioStreamPlayer2D
 
 
 func _ready():
