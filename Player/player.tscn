@@ -627,9 +627,6 @@ texture = ExtResource("2_k53q1")
 hframes = 16
 vframes = 3
 
-[node name="ShadowSprite" type="Sprite2D" parent="Sprite2D" unique_id=1259407264]
-position = Vector2(0, 20)
-
 [node name="AttackEffectSprite" type="Sprite2D" parent="Sprite2D" unique_id=1220993125]
 texture = ExtResource("3_vtle1")
 hframes = 12
@@ -638,7 +635,7 @@ hframes = 12
 libraries/ = SubResource("AnimationLibrary_dkpta")
 autoplay = &"no_attack"
 
-[node name="Shadow" type="Sprite2D" parent="Sprite2D" unique_id=2060795383]
+[node name="ShadowSprite" type="Sprite2D" parent="Sprite2D" unique_id=2060795383]
 modulate = Color(0, 0, 0, 0.8039216)
 show_behind_parent = true
 position = Vector2(0, 20)

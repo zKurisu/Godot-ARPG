@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://clylo5ah271yn" path="res://GeneralNodes/Props/Plants/plant.tscn" id="2_x70af"]
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="3_tek06"]
 [ext_resource type="PackedScene" uid="uid://c8vv686s1e0db" path="res://Levels/level_transition.tscn" id="5_mwxiv"]
+[ext_resource type="PackedScene" uid="uid://dvhdmorcq4463" path="res://npc/npc.tscn" id="7_icgqb"]
+[ext_resource type="Resource" uid="uid://dhnhdvlxi5yab" path="res://npc/00_npcs/npc_01.tres" id="8_jeo2k"]
+[ext_resource type="PackedScene" uid="uid://k14lanhf3no4" path="res://npc/npc_behavior_wander.tscn" id="8_ua1y0"]
 
 [node name="02" type="Node2D" unique_id=1787365407]
 script = ExtResource("1_tek06")
@@ -39,3 +42,9 @@ position = Vector2(82, 116)
 position = Vector2(256, -32)
 level = "uid://i0eupp3rpy7u"
 side = 2
+
+[node name="NPC" parent="." unique_id=1181376513 instance=ExtResource("7_icgqb")]
+position = Vector2(162, 208)
+npc_resource = ExtResource("8_jeo2k")
+
+[node name="NpcBehaviorWander" parent="NPC" unique_id=1105951009 instance=ExtResource("8_ua1y0")]

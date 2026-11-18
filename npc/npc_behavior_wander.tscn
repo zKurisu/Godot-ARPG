@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://k14lanhf3no4"]
+
+[ext_resource type="Script" uid="uid://wss4eaafleoh" path="res://npc/scripts/npc_behavior_wander.gd" id="1_h0y2q"]
+
+[node name="NpcBehaviorWander" type="Node2D" unique_id=1105951009]
+script = ExtResource("1_h0y2q")
