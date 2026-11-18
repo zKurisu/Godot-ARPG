@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://chqll71vii5yb" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="13_p5o4e"]
 [ext_resource type="AudioStream" uid="uid://ycss18xxpr17" path="res://Player/Audio/hit_player.wav" id="14_gu6f8"]
 [ext_resource type="Script" uid="uid://pocmmd1m5ww7" path="res://Player/Scripts/push_area.gd" id="14_lfmf2"]
+[ext_resource type="Script" uid="uid://cyqbru5cl4rvd" path="res://Player/Scripts/abilities/abilities.gd" id="17_pisgm"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ijqy"]
 
@@ -711,3 +712,6 @@ debug_color = Color(0.8352941, 0.6627451, 0.05882353, 0.41960785)
 
 [node name="EffectAnimationPlayer" type="AnimationPlayer" parent="." unique_id=966424381]
 libraries/ = SubResource("AnimationLibrary_hshwv")
+
+[node name="Abilities" type="Node" parent="." unique_id=1753590560]
+script = ExtResource("17_pisgm")
