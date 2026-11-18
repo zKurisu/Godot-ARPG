@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="2_r6j7v"]
 [ext_resource type="PackedScene" uid="uid://dl5vcyjj1xbno" path="res://Items/item_pickup/item_pickup.tscn" id="3_r0wu2"]
 [ext_resource type="PackedScene" uid="uid://dgwbjiph282" path="res://Enemies/Goblin/goblin.tscn" id="4_weexd"]
+[ext_resource type="Resource" uid="uid://8qgcg0rmriho" path="res://Items/gem.tres" id="5_khoaw"]
 
 [node name="Playground" type="Node2D" unique_id=676141873]
 script = ExtResource("1_weexd")
@@ -17,31 +18,35 @@ position = Vector2(207, 158)
 
 [node name="ItemPickup" parent="." unique_id=1593202554 instance=ExtResource("3_r0wu2")]
 position = Vector2(292, -40)
+item_data = ExtResource("5_khoaw")
 
-[node name="ItemPickup2" parent="." unique_id=1100689115 instance=ExtResource("3_r0wu2")]
-position = Vector2(247, -33)
+[node name="ItemPickup2" parent="." unique_id=309006286 instance=ExtResource("3_r0wu2")]
+position = Vector2(260, -38)
+item_data = ExtResource("5_khoaw")
 
-[node name="ItemPickup3" parent="." unique_id=1872233619 instance=ExtResource("3_r0wu2")]
-position = Vector2(205, -40)
+[node name="ItemPickup3" parent="." unique_id=731667999 instance=ExtResource("3_r0wu2")]
+position = Vector2(225, -34)
+item_data = ExtResource("5_khoaw")
 
-[node name="ItemPickup4" parent="." unique_id=1497790539 instance=ExtResource("3_r0wu2")]
-position = Vector2(236, -57)
+[node name="ItemPickup4" parent="." unique_id=1388899521 instance=ExtResource("3_r0wu2")]
+position = Vector2(218, -53)
+item_data = ExtResource("5_khoaw")
 
-[node name="ItemPickup5" parent="." unique_id=464700723 instance=ExtResource("3_r0wu2")]
-position = Vector2(312, 115)
+[node name="ItemPickup5" parent="." unique_id=1801739929 instance=ExtResource("3_r0wu2")]
+position = Vector2(311, 108)
+item_data = ExtResource("5_khoaw")
 
-[node name="ItemPickup6" parent="." unique_id=1862885881 instance=ExtResource("3_r0wu2")]
-position = Vector2(343, 112)
+[node name="ItemPickup6" parent="." unique_id=902747524 instance=ExtResource("3_r0wu2")]
+position = Vector2(345, 108)
+item_data = ExtResource("5_khoaw")
 
-[node name="ItemPickup7" parent="." unique_id=1443323176 instance=ExtResource("3_r0wu2")]
-position = Vector2(352, 132)
-rotation = -0.044345617
-scale = Vector2(0.9999999, 0.9999999)
+[node name="ItemPickup7" parent="." unique_id=1174482521 instance=ExtResource("3_r0wu2")]
+position = Vector2(329, 124)
+item_data = ExtResource("5_khoaw")
 
-[node name="ItemPickup8" parent="." unique_id=119150257 instance=ExtResource("3_r0wu2")]
-position = Vector2(373, 111.000015)
-rotation = 0.027194947
-scale = Vector2(0.9999999, 0.9999999)
+[node name="ItemPickup8" parent="." unique_id=669141323 instance=ExtResource("3_r0wu2")]
+position = Vector2(353, 133)
+item_data = ExtResource("5_khoaw")
 
 [node name="Goblin" parent="." unique_id=1354598729 instance=ExtResource("4_weexd")]
 position = Vector2(80, 199)
