@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://caalgpggspp0m"]
+
+[ext_resource type="Script" uid="uid://ctys1ysfstepw" path="res://GeneralNodes/ItemDropper/iterm_dropper.gd" id="1_efu4v"]
+[ext_resource type="AudioStream" uid="uid://7spd1ypfm51s" path="res://GeneralNodes/ItemDropper/dungeon_discovery.wav" id="2_afh5s"]
+[ext_resource type="PackedScene" uid="uid://b63x1qfcuae0l" path="res://GeneralNodes/PersistenDataHandler/persisten_data_handler.tscn" id="2_cieq7"]
+
+[node name="ItemDropper" type="Node2D" unique_id=1439268516]
+position = Vector2(0, -21)
+script = ExtResource("1_efu4v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=598343678]
+
+[node name="Label" type="Label" parent="Sprite2D" unique_id=1013330817]
+offset_left = -41.0
+offset_top = -41.0
+offset_right = 46.0
+offset_bottom = -18.0
+theme_override_constants/outline_size = 6
+text = "ITEM DROP"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1082614054]
+stream = ExtResource("2_afh5s")
+
+[node name="PersistenDataHandler" parent="." unique_id=1340184049 instance=ExtResource("2_cieq7")]
