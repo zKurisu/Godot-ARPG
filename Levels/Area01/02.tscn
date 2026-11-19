@@ -60,8 +60,20 @@ npc_resource = ExtResource("10_krbdk")
 [node name="NpcBehaviorPatrol" parent="NPC2" unique_id=24343594 instance=ExtResource("11_sci0f")]
 
 [node name="PatrolLocation" parent="NPC2/NpcBehaviorPatrol" unique_id=1396946035 instance=ExtResource("12_r3wde")]
+modulate = Color(1, 0, 0, 1)
 position = Vector2(1, -2)
 
 [node name="PatrolLocation2" parent="NPC2/NpcBehaviorPatrol" unique_id=88560733 instance=ExtResource("12_r3wde")]
-position = Vector2(45, -63)
+modulate = Color(1, 1, 0, 1)
+position = Vector2(67, -69)
+wait_time = 1.0
+
+[node name="PatrolLocation3" parent="NPC2/NpcBehaviorPatrol" unique_id=1100044831 instance=ExtResource("12_r3wde")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(-19, -96)
+wait_time = 1.0
+
+[node name="PatrolLocation4" parent="NPC2/NpcBehaviorPatrol" unique_id=1538592374 instance=ExtResource("12_r3wde")]
+modulate = Color(0, 1, 1, 1)
+position = Vector2(-68, -29)
 wait_time = 1.0

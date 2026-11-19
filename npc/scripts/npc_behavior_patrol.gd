@@ -1,6 +1,15 @@
 @tool
 extends NPCBehavior
 
+const COLORS = [
+	Color(1, 0, 0),
+	Color(1, 1, 0),
+	Color(0, 1, 0),
+	Color(0, 1, 1),
+	Color(0, 0, 1),
+	Color(1, 0, 1),
+]
+
 @export var walk_speed: float = 30.0
 
 var patrol_locations: Array[PatrolLocation]
@@ -33,6 +42,24 @@ func gather_patrol_locations(_n: Node = null) -> void:
 		if c is PatrolLocation:
 			patrol_locations.append(c)
 
+	if Engine.is_editor_hint():
+		if patrol_locations.size() > 0:
+			for i in patrol_locations.size():
+				var _p = patrol_locations[i] as PatrolLocation
+
+				if not _p.transform_changed.is_connected(gather_patrol_locations):
+					_p.transform_changed.connect(gather_patrol_locations)
+
+				_p._update_label(str(i))
+				_p.modulate = _get_color_by_index(i)
+
+				var _next: PatrolLocation
+				if i < patrol_locations.size() - 1:
+					_next = patrol_locations[i + 1]
+				else:
+					_next = patrol_locations[0]
+				_p.update_line(_next.position)
+
 
 func start() -> void:
 	if npc.do_behavior == false or patrol_locations.size() < 2:
@@ -62,4 +89,9 @@ func start() -> void:
 	npc.velocity = walk_speed * npc.direction
 	npc.update_animation()
 
-	pass
+
+func _get_color_by_index(i: int) -> Color:
+	var color_count: int = COLORS.size()
+	while i > color_count - 1:
+		i -= color_count
+	return COLORS[i]

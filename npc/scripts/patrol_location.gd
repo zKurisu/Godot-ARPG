@@ -2,12 +2,18 @@
 class_name PatrolLocation
 extends Node2D
 
+signal transform_changed
+
 @export var wait_time: float = 0.0:
 	set(v):
 		wait_time = v
 		_update_wait_time_label()
 
 var target_position: Vector2 = Vector2.ZERO
+
+
+func _enter_tree() -> void:
+	set_notify_transform(true)
 
 
 func _ready() -> void:
@@ -20,9 +26,14 @@ func _ready() -> void:
 	$Sprite2D.queue_free()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_TRANSFORM_CHANGED:
+		transform_changed.emit()
+
+
 func update_line(next_location: Vector2) -> void:
 	var line: Line2D = $Sprite2D/Line2D
-	line.points[1] = next_location - position
+	line.set_point_position(1, next_location - position)
 
 
 func _update_label(_s: String) -> void:
