@@ -10,6 +10,8 @@
 [ext_resource type="Resource" uid="uid://dhnhdvlxi5yab" path="res://npc/00_npcs/npc_01.tres" id="8_jeo2k"]
 [ext_resource type="PackedScene" uid="uid://k14lanhf3no4" path="res://npc/npc_behavior_wander.tscn" id="8_ua1y0"]
 [ext_resource type="Resource" uid="uid://v30ayv8qjfae" path="res://npc/00_npcs/npc_02.tres" id="10_krbdk"]
+[ext_resource type="PackedScene" uid="uid://dnu2e7srrpr5n" path="res://npc/npc_behavior_patrol.tscn" id="11_sci0f"]
+[ext_resource type="PackedScene" uid="uid://d31ayrd2auxyg" path="res://npc/patrol_location.tscn" id="12_r3wde"]
 
 [node name="02" type="Node2D" unique_id=1787365407]
 script = ExtResource("1_tek06")
@@ -55,5 +57,11 @@ wander_range = 3
 position = Vector2(352, 229)
 npc_resource = ExtResource("10_krbdk")
 
-[node name="NpcBehaviorWander" parent="NPC2" unique_id=2103855812 instance=ExtResource("8_ua1y0")]
-wander_range = 3
+[node name="NpcBehaviorPatrol" parent="NPC2" unique_id=24343594 instance=ExtResource("11_sci0f")]
+
+[node name="PatrolLocation" parent="NPC2/NpcBehaviorPatrol" unique_id=1396946035 instance=ExtResource("12_r3wde")]
+position = Vector2(1, -2)
+
+[node name="PatrolLocation2" parent="NPC2/NpcBehaviorPatrol" unique_id=88560733 instance=ExtResource("12_r3wde")]
+position = Vector2(45, -63)
+wait_time = 1.0
