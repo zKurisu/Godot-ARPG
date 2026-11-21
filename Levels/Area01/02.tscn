@@ -10,7 +10,10 @@
 [ext_resource type="Resource" uid="uid://dhnhdvlxi5yab" path="res://npc/00_npcs/npc_01.tres" id="8_jeo2k"]
 [ext_resource type="PackedScene" uid="uid://k14lanhf3no4" path="res://npc/npc_behavior_wander.tscn" id="8_ua1y0"]
 [ext_resource type="Resource" uid="uid://v30ayv8qjfae" path="res://npc/00_npcs/npc_02.tres" id="10_krbdk"]
+[ext_resource type="PackedScene" uid="uid://caduja2rgl2gk" path="res://Interactables/dialog/dialog_interaction.tscn" id="10_r3wde"]
+[ext_resource type="Script" uid="uid://bqaig2s17mpkc" path="res://Interactables/dialog/scripts/dialog_text.gd" id="11_isjcn"]
 [ext_resource type="PackedScene" uid="uid://dnu2e7srrpr5n" path="res://npc/npc_behavior_patrol.tscn" id="11_sci0f"]
+[ext_resource type="Resource" uid="uid://bdab7nbe1rl0i" path="res://npc/00_npcs/00_hero.tres" id="12_mxs1d"]
 [ext_resource type="PackedScene" uid="uid://d31ayrd2auxyg" path="res://npc/patrol_location.tscn" id="12_r3wde"]
 
 [node name="02" type="Node2D" unique_id=1787365407]
@@ -52,6 +55,26 @@ npc_resource = ExtResource("8_jeo2k")
 
 [node name="NpcBehaviorWander" parent="NPC" unique_id=1105951009 instance=ExtResource("8_ua1y0")]
 wander_range = 3
+
+[node name="DialogInteraction" parent="NPC" unique_id=1033083447 instance=ExtResource("10_r3wde")]
+process_mode = 3
+
+[node name="DialogText" type="Node" parent="NPC/DialogInteraction" unique_id=777801252]
+script = ExtResource("11_isjcn")
+text = "Hello"
+npc_info = ExtResource("8_jeo2k")
+metadata/_custom_type_script = "uid://bqaig2s17mpkc"
+
+[node name="DialogText2" type="Node" parent="NPC/DialogInteraction" unique_id=391197796]
+script = ExtResource("11_isjcn")
+text = null
+npc_info = ExtResource("12_mxs1d")
+metadata/_custom_type_script = "uid://bqaig2s17mpkc"
+
+[node name="DialogText3" type="Node" parent="NPC/DialogInteraction" unique_id=848474367]
+script = ExtResource("11_isjcn")
+text = null
+metadata/_custom_type_script = "uid://bqaig2s17mpkc"
 
 [node name="NPC2" parent="." unique_id=1590616122 instance=ExtResource("7_icgqb")]
 position = Vector2(352, 229)

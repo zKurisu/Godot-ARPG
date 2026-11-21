@@ -22,6 +22,7 @@ func _ready() -> void:
 	setup_npc()
 	if Engine.is_editor_hint():
 		return
+	gather_interactables()
 	do_behavior_enabled.emit()
 	pass
 
@@ -59,6 +60,30 @@ func update_direction_name() -> void:
 		direction_name = "side"
 
 
+func gather_interactables() -> void:
+	for c in get_children():
+		if c is DialogInteraction:
+			c.player_interacted.connect(_on_player_interacted)
+			c.finished.connect(_on_interaction_finished)
+
+
 func _set_npc_resource(_npc: NPCResource) -> void:
 	npc_resource = _npc
 	setup_npc()
+
+
+func _on_player_interacted() -> void:
+	update_direction(PlayerManager.player.global_position)
+	state = "idle"
+	velocity = Vector2.ZERO
+	update_animation()
+	do_behavior = false
+	pass
+
+
+func _on_interaction_finished() -> void:
+	state = "idle"
+	update_animation()
+	do_behavior = true
+	do_behavior_enabled.emit()
+	pass

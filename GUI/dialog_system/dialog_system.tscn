@@ -135,7 +135,7 @@ theme_override_constants/shadow_outline_size = 1
 theme_override_fonts/font = ExtResource("4_dwuo2")
 text = "Name"
 
-[node name="PotraitSprite" type="Sprite2D" parent="DialogUI" unique_id=523657038]
+[node name="PortraitSprite" type="Sprite2D" parent="DialogUI" unique_id=523657038]
 position = Vector2(51, 196)
 texture = ExtResource("5_dwuo2")
 hframes = 4
