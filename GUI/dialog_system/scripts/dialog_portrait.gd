@@ -18,6 +18,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	DialogSystem.letter_added.connect(check_mouth_open)
+	blinker()
 
 
 func check_mouth_open(letter: String) -> void:
@@ -42,9 +43,23 @@ func update_portrait() -> void:
 	else:
 		frame = 0
 
+	if blink == true:
+		frame += 1
+
+
+func blinker() -> void:
+	if blink == false:
+		await get_tree().create_timer(randf_range(0.1, 3)).timeout
+	else:
+		await get_tree().create_timer(0.15).timeout
+	blink = not blink
+	blinker()
+
 
 func _set_blink(_is_blink: bool) -> void:
-	blink = _is_blink
+	if blink != _is_blink:
+		blink = _is_blink
+		update_portrait()
 	pass
 
 
