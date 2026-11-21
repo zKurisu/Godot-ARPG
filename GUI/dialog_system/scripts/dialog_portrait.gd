@@ -1,0 +1,55 @@
+@tool
+class_name DialogPortrait
+extends Sprite2D
+
+var blink: bool = false:
+	set = _set_blink
+
+var open_mouth: bool = false:
+	set = _set_open_mouth
+
+var mouth_open_frames: int = 0
+
+#
+@onready var audio_stream_player: AudioStreamPlayer = $"../AudioStreamPlayer"
+
+
+func _ready() -> void:
+	if Engine.is_editor_hint():
+		return
+	DialogSystem.letter_added.connect(check_mouth_open)
+
+
+func check_mouth_open(letter: String) -> void:
+	if 'aeiouy1234567890'.contains(letter):
+		open_mouth = true
+		mouth_open_frames += 3
+		audio_stream_player.pitch_scale = randf_range(0.96, 1.04)
+		audio_stream_player.play()
+	elif '.,!?'.contains(letter):
+		mouth_open_frames = 0
+
+	if mouth_open_frames > 0:
+		mouth_open_frames -= 1
+
+	if mouth_open_frames == 0:
+		open_mouth = false
+
+
+func update_portrait() -> void:
+	if open_mouth == true:
+		frame = 2
+	else:
+		frame = 0
+
+
+func _set_blink(_is_blink: bool) -> void:
+	blink = _is_blink
+	pass
+
+
+func _set_open_mouth(_is_open_mouth: bool) -> void:
+	if open_mouth != _is_open_mouth:
+		update_portrait()
+		open_mouth = _is_open_mouth
+	pass

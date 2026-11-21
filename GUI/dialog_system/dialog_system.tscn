@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bnw62r07cdogq" path="res://npc/sprites/portraits/npc_portrait_01.png" id="5_dwuo2"]
 [ext_resource type="AudioStream" uid="uid://jhubesonms16" path="res://GUI/dialog_system/audio/voice_blip.wav" id="6_8tyrm"]
 [ext_resource type="FontFile" uid="uid://dplj0nmib8k77" path="res://GUI/fonts/m5x7.ttf" id="6_umqd7"]
+[ext_resource type="Script" uid="uid://c4xka404oubbe" path="res://GUI/dialog_system/scripts/dialog_portrait.gd" id="6_vyuf5"]
 
 [sub_resource type="Gradient" id="Gradient_5yhxf"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -142,6 +143,7 @@ text = "Name"
 position = Vector2(51, 196)
 texture = ExtResource("5_dwuo2")
 hframes = 4
+script = ExtResource("6_vyuf5")
 
 [node name="Timer" type="Timer" parent="DialogUI" unique_id=2085311378]
 one_shot = true
