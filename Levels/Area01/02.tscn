@@ -67,13 +67,11 @@ metadata/_custom_type_script = "uid://bqaig2s17mpkc"
 
 [node name="DialogText2" type="Node" parent="NPC/DialogInteraction" unique_id=391197796]
 script = ExtResource("11_isjcn")
-text = null
 npc_info = ExtResource("12_mxs1d")
 metadata/_custom_type_script = "uid://bqaig2s17mpkc"
 
 [node name="DialogText3" type="Node" parent="NPC/DialogInteraction" unique_id=848474367]
 script = ExtResource("11_isjcn")
-text = null
 metadata/_custom_type_script = "uid://bqaig2s17mpkc"
 
 [node name="NPC2" parent="." unique_id=1590616122 instance=ExtResource("7_icgqb")]

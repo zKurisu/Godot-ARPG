@@ -10,6 +10,8 @@ var open_mouth: bool = false:
 
 var mouth_open_frames: int = 0
 
+var audio_pitch_base: float = 1.0
+
 #
 @onready var audio_stream_player: AudioStreamPlayer = $"../AudioStreamPlayer"
 
@@ -25,7 +27,10 @@ func check_mouth_open(letter: String) -> void:
 	if 'aeiouy1234567890'.contains(letter):
 		open_mouth = true
 		mouth_open_frames += 3
-		audio_stream_player.pitch_scale = randf_range(0.96, 1.04)
+		audio_stream_player.pitch_scale = randf_range(
+			audio_pitch_base - 0.04,
+			audio_pitch_base + 0.04,
+		)
 		audio_stream_player.play()
 	elif '.,!?'.contains(letter):
 		mouth_open_frames = 0
