@@ -1,0 +1,21 @@
+[gd_resource type="Theme" format=3 uid="uid://cnc7wy8npws2w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2mc8p"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_right = 5.0
+bg_color = Color(0, 0, 0, 0.2)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+anti_aliasing = false
+
+[resource]
+Button/colors/font_color = Color(0.8944686, 0.8627146, 0.7962768, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_2mc8p")
+Button/styles/focus = SubResource("StyleBoxFlat_2mc8p")
+Button/styles/hover = SubResource("StyleBoxFlat_2mc8p")
+Button/styles/normal = SubResource("StyleBoxFlat_2mc8p")
+Button/styles/pressed = SubResource("StyleBoxFlat_2mc8p")
+VBoxContainer/constants/separation = 5

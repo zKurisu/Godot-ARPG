@@ -8,6 +8,7 @@
 [ext_resource type="AudioStream" uid="uid://jhubesonms16" path="res://GUI/dialog_system/audio/voice_blip.wav" id="6_8tyrm"]
 [ext_resource type="FontFile" uid="uid://dplj0nmib8k77" path="res://GUI/fonts/m5x7.ttf" id="6_umqd7"]
 [ext_resource type="Script" uid="uid://c4xka404oubbe" path="res://GUI/dialog_system/scripts/dialog_portrait.gd" id="6_vyuf5"]
+[ext_resource type="Theme" uid="uid://cnc7wy8npws2w" path="res://GUI/dialog_system/dialog_choice_theme.tres" id="9_onhof"]
 
 [sub_resource type="Gradient" id="Gradient_5yhxf"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
@@ -171,3 +172,32 @@ vertical_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="DialogUI/DialogProgressIndicator" unique_id=1104705687]
 libraries/ = SubResource("AnimationLibrary_vyuf5")
 autoplay = &"default"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogUI" unique_id=1404570697]
+layout_mode = 0
+offset_left = 154.0
+offset_top = 23.0
+offset_right = 435.0
+offset_bottom = 169.0
+theme = ExtResource("9_onhof")
+alignment = 1
+
+[node name="Button" type="Button" parent="DialogUI/VBoxContainer" unique_id=184189257]
+layout_mode = 2
+text = "Choice 1..."
+
+[node name="Button2" type="Button" parent="DialogUI/VBoxContainer" unique_id=239450861]
+layout_mode = 2
+text = "Choice 1..."
+
+[node name="Button3" type="Button" parent="DialogUI/VBoxContainer" unique_id=580473831]
+layout_mode = 2
+text = "Choice 1..."
+
+[node name="Button4" type="Button" parent="DialogUI/VBoxContainer" unique_id=121581253]
+layout_mode = 2
+text = "Choice 1..."
+
+[node name="Button5" type="Button" parent="DialogUI/VBoxContainer" unique_id=1822005956]
+layout_mode = 2
+text = "Choice 1..."
