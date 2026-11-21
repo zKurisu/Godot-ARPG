@@ -109,20 +109,34 @@ text = "Placeholder textssss"
 npc_info = ExtResource("12_mxs1d")
 metadata/_custom_type_script = "uid://bqaig2s17mpkc"
 
-[node name="DialogText2" type="Node" parent="NPC2/DialogInteraction" unique_id=1778628055]
-script = ExtResource("11_isjcn")
-text = "Placeholder textaaaa"
-npc_info = ExtResource("10_krbdk")
-metadata/_custom_type_script = "uid://bqaig2s17mpkc"
-
 [node name="DialogChoice" type="Node" parent="NPC2/DialogInteraction" unique_id=677501757]
 script = ExtResource("16_xiy2e")
 metadata/_custom_type_script = "uid://7l7xsknaoka8"
 
 [node name="DialogBranch" type="Node" parent="NPC2/DialogInteraction/DialogChoice" unique_id=2008985092]
 script = ExtResource("17_j3pfp")
+text = "Yes"
 metadata/_custom_type_script = "uid://dxq1ime3bskty"
+
+[node name="DialogText" type="Node" parent="NPC2/DialogInteraction/DialogChoice/DialogBranch" unique_id=1778628055]
+script = ExtResource("11_isjcn")
+text = "thank you hero"
+npc_info = ExtResource("10_krbdk")
+metadata/_custom_type_script = "uid://bqaig2s17mpkc"
+
+[node name="DialogText2" type="Node" parent="NPC2/DialogInteraction/DialogChoice/DialogBranch" unique_id=2022886027]
+script = ExtResource("11_isjcn")
+text = "be careful"
+npc_info = ExtResource("10_krbdk")
+metadata/_custom_type_script = "uid://bqaig2s17mpkc"
 
 [node name="DialogBranch2" type="Node" parent="NPC2/DialogInteraction/DialogChoice" unique_id=1276569255]
 script = ExtResource("17_j3pfp")
+text = "No"
 metadata/_custom_type_script = "uid://dxq1ime3bskty"
+
+[node name="DialogText" type="Node" parent="NPC2/DialogInteraction/DialogChoice/DialogBranch2" unique_id=1230879880]
+script = ExtResource("11_isjcn")
+text = "....."
+npc_info = ExtResource("10_krbdk")
+metadata/_custom_type_script = "uid://bqaig2s17mpkc"
