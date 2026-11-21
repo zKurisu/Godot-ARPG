@@ -3,4 +3,7 @@
 [ext_resource type="Script" uid="uid://dcgv7rfnkqufb" path="res://npc/scripts/npc_behavior_patrol.gd" id="1_pbuvt"]
 
 [node name="NpcBehaviorPatrol" type="Node2D" unique_id=24343594]
+process_mode = 4
 script = ExtResource("1_pbuvt")
+
+[node name="Timer" type="Timer" parent="." unique_id=1661393129]

@@ -98,3 +98,17 @@ wait_time = 1.0
 modulate = Color(0, 1, 1, 1)
 position = Vector2(-68, -29)
 wait_time = 1.0
+
+[node name="DialogInteraction" parent="NPC2" unique_id=688695089 instance=ExtResource("10_r3wde")]
+
+[node name="DialogText" type="Node" parent="NPC2/DialogInteraction" unique_id=778278523]
+script = ExtResource("11_isjcn")
+text = "Placeholder textssss"
+npc_info = ExtResource("12_mxs1d")
+metadata/_custom_type_script = "uid://bqaig2s17mpkc"
+
+[node name="DialogText2" type="Node" parent="NPC2/DialogInteraction" unique_id=1778628055]
+script = ExtResource("11_isjcn")
+text = "Placeholder textaaaa"
+npc_info = ExtResource("10_krbdk")
+metadata/_custom_type_script = "uid://bqaig2s17mpkc"
