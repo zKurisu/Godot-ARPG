@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b1y2o87cmew1w"]
 
-[ext_resource type="Script" uid="uid://dk26mo3s51sr3" path="res://Items/Scripts/item_data.gd" id="1_hw0jr"]
-[ext_resource type="Script" uid="uid://bgk87qosfg66m" path="res://Items/item_effects/item_effect.gd" id="1_pw2eo"]
+[ext_resource type="Script" uid="uid://dhdsa1q7y1d1q" path="res://Items/Scripts/item_data.gd" id="1_hw0jr"]
+[ext_resource type="Script" uid="uid://f6heof4penh1" path="res://Items/item_effects/item_effect.gd" id="1_pw2eo"]
 [ext_resource type="Texture2D" uid="uid://xv7vbfodkwkx" path="res://Items/Sprites/items.png" id="2_5vqjr"]
-[ext_resource type="Script" uid="uid://6sufqr84ar8a" path="res://Items/item_effects/item_effect_heal.gd" id="2_yhh2t"]
+[ext_resource type="Script" uid="uid://bemtr0rh0d8cy" path="res://Items/item_effects/item_effect_heal.gd" id="2_yhh2t"]
 [ext_resource type="AudioStream" uid="uid://cgnfod0x153ex" path="res://Items/item_effects/hp-up.wav" id="3_cvo6j"]
 
 [sub_resource type="Resource" id="Resource_6sq6v"]

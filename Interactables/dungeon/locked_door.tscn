@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c8wcg7eoiw2p7"]
 
 [ext_resource type="Texture2D" uid="uid://dltqhcdetgsyn" path="res://Interactables/dungeon/dungeon_props.png" id="1_j5t30"]
-[ext_resource type="Script" uid="uid://dtgbjt1al3hny" path="res://Interactables/dungeon/Scripts/locked_door.gd" id="1_roqkn"]
+[ext_resource type="Script" uid="uid://baogvqymqfk7b" path="res://Interactables/dungeon/Scripts/locked_door.gd" id="1_roqkn"]
 [ext_resource type="PackedScene" uid="uid://b63x1qfcuae0l" path="res://GeneralNodes/PersistenDataHandler/persisten_data_handler.tscn" id="2_4tjue"]
 [ext_resource type="Resource" uid="uid://drbmxi5qakx1o" path="res://Items/key_dungeon.tres" id="2_tn8m2"]
 [ext_resource type="AudioStream" uid="uid://burl01jhe3k2s" path="res://Interactables/dungeon/locked_door.wav" id="3_ahkuk"]

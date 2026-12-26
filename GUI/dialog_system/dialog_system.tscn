@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://dalmgct7b53js"]
 
-[ext_resource type="Script" uid="uid://cdwn7tt326sy0" path="res://GUI/dialog_system/scripts/dialog_system.gd" id="1_5yhxf"]
+[ext_resource type="Script" uid="uid://jo8f5qg2io25" path="res://GUI/dialog_system/scripts/dialog_system.gd" id="1_5yhxf"]
 [ext_resource type="Texture2D" uid="uid://8lg6xb60ux16" path="res://GUI/dialog_system/sprites/text-bubble.png" id="2_mhrrj"]
 [ext_resource type="FontFile" uid="uid://yuwy4uqsbdd1" path="res://GUI/fonts/Abaddon Light.ttf" id="3_qocm2"]
 [ext_resource type="FontFile" uid="uid://cbsuvg8x0ke6k" path="res://GUI/fonts/Abaddon Bold.ttf" id="4_dwuo2"]
 [ext_resource type="Texture2D" uid="uid://bnw62r07cdogq" path="res://npc/sprites/portraits/npc_portrait_01.png" id="5_dwuo2"]
 [ext_resource type="AudioStream" uid="uid://jhubesonms16" path="res://GUI/dialog_system/audio/voice_blip.wav" id="6_8tyrm"]
 [ext_resource type="FontFile" uid="uid://dplj0nmib8k77" path="res://GUI/fonts/m5x7.ttf" id="6_umqd7"]
-[ext_resource type="Script" uid="uid://c4xka404oubbe" path="res://GUI/dialog_system/scripts/dialog_portrait.gd" id="6_vyuf5"]
+[ext_resource type="Script" uid="uid://coyvkuh2t1mgp" path="res://GUI/dialog_system/scripts/dialog_portrait.gd" id="6_vyuf5"]
 [ext_resource type="Theme" uid="uid://cnc7wy8npws2w" path="res://GUI/dialog_system/dialog_choice_theme.tres" id="9_onhof"]
 
 [sub_resource type="Gradient" id="Gradient_5yhxf"]

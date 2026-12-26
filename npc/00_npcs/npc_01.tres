@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="NPCResource" format=3 uid="uid://dhnhdvlxi5yab"]
 
 [ext_resource type="Texture2D" uid="uid://bnw62r07cdogq" path="res://npc/sprites/portraits/npc_portrait_01.png" id="1_fxmbg"]
-[ext_resource type="Script" uid="uid://c5burft102c4y" path="res://npc/scripts/npc_resource.gd" id="2_4tdd8"]
+[ext_resource type="Script" uid="uid://cn3j2x02v8uol" path="res://npc/scripts/npc_resource.gd" id="2_4tdd8"]
 [ext_resource type="Texture2D" uid="uid://c2d5fwsqic2a3" path="res://npc/sprites/npc_sprite.png" id="3_48rmi"]
 
 [resource]
 script = ExtResource("2_4tdd8")
-npc_name = "LaLa"
+npc_name = "拉拉"
 sprite = ExtResource("3_48rmi")
 portrait = ExtResource("1_fxmbg")
 dialog_audio_pitch = 0.5

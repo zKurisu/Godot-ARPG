@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dc7dym1qen22m"]
 
-[ext_resource type="Script" uid="uid://b6sbt2xo17e04" path="res://Interactables/dungeon/Scripts/barred_door.gd" id="1_lgegl"]
+[ext_resource type="Script" uid="uid://cvul750fwc5m1" path="res://Interactables/dungeon/Scripts/barred_door.gd" id="1_lgegl"]
 [ext_resource type="Texture2D" uid="uid://dltqhcdetgsyn" path="res://Interactables/dungeon/dungeon_props.png" id="2_gtw27"]
 [ext_resource type="AudioStream" uid="uid://yru26my6bepx" path="res://Interactables/dungeon/bars_open.wav" id="3_0tmhe"]
 

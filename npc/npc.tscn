@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dvhdmorcq4463"]
 
-[ext_resource type="Script" uid="uid://cu0tr4f6n4hu4" path="res://npc/scripts/npc.gd" id="1_2xp5l"]
+[ext_resource type="Script" uid="uid://cxod5ll4cd15t" path="res://npc/scripts/npc.gd" id="1_2xp5l"]
 [ext_resource type="Texture2D" uid="uid://cqckpbfonkyd0" path="res://npc/sprites/npc_sprite_02.png" id="2_nhy3c"]
 [ext_resource type="Texture2D" uid="uid://b8bduxd7punv5" path="res://Player/Sprites/Shadow.png" id="3_3i1kj"]
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bc18ui4nh8hli"]
 
-[ext_resource type="Script" uid="uid://dy1chft3tlyaj" path="res://Enemies/Scripts/vision_area.gd" id="1_gvod7"]
+[ext_resource type="Script" uid="uid://cm2cidykop8c6" path="res://Enemies/Scripts/vision_area.gd" id="1_gvod7"]
 
 [node name="VisionArea" type="Area2D" unique_id=255772816]
 collision_layer = 0

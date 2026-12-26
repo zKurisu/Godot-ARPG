@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8vv686s1e0db"]
 
-[ext_resource type="Script" uid="uid://ca3qptiemypve" path="res://Levels/Scripts/level_transition.gd" id="1_cut12"]
+[ext_resource type="Script" uid="uid://cbg7hjin7o3u5" path="res://Levels/Scripts/level_transition.gd" id="1_cut12"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ijqy"]
 resource_local_to_scene = true

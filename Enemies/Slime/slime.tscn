@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bvtmwdajx7qbk" path="res://Enemies/Slime/DestroySmoke.png" id="9_8tnav"]
 [ext_resource type="Script" uid="uid://cgmxb6oe4tscy" path="res://Enemies/Scripts/states/enemy_state_stun.gd" id="10_pydiu"]
 [ext_resource type="Script" uid="uid://d3w8gtc5e0dop" path="res://Enemies/Scripts/states/enemy_state_destroy.gd" id="12_843tw"]
-[ext_resource type="Script" uid="uid://b5hmgcv8b3rue" path="res://Enemies/Scripts/drop_data.gd" id="13_nsi17"]
+[ext_resource type="Script" uid="uid://6f1vw8w0g0jp" path="res://Enemies/Scripts/drop_data.gd" id="13_nsi17"]
 [ext_resource type="Resource" uid="uid://8qgcg0rmriho" path="res://Items/gem.tres" id="14_vjyi2"]
 [ext_resource type="Resource" uid="uid://dsjot8ebsf5se" path="res://Items/apple.tres" id="15_vjyi2"]
 

@@ -10,9 +10,9 @@
 [ext_resource type="Script" uid="uid://dw2pxq5fl7l32" path="res://Enemies/Scripts/states/enemy_state_wander.gd" id="10_l6iyu"]
 [ext_resource type="Script" uid="uid://cgmxb6oe4tscy" path="res://Enemies/Scripts/states/enemy_state_stun.gd" id="11_a1tsi"]
 [ext_resource type="Script" uid="uid://d3w8gtc5e0dop" path="res://Enemies/Scripts/states/enemy_state_destroy.gd" id="12_ad7vh"]
-[ext_resource type="Script" uid="uid://b5hmgcv8b3rue" path="res://Enemies/Scripts/drop_data.gd" id="13_ys2o2"]
+[ext_resource type="Script" uid="uid://6f1vw8w0g0jp" path="res://Enemies/Scripts/drop_data.gd" id="13_ys2o2"]
 [ext_resource type="PackedScene" uid="uid://bc18ui4nh8hli" path="res://Enemies/vision_area.tscn" id="14_3xcr1"]
-[ext_resource type="Script" uid="uid://cdtrxv6yvilsb" path="res://Enemies/Scripts/states/enemy_state_chase.gd" id="14_fuxiv"]
+[ext_resource type="Script" uid="uid://dspwfkopqh4nl" path="res://Enemies/Scripts/states/enemy_state_chase.gd" id="14_fuxiv"]
 [ext_resource type="Resource" uid="uid://8qgcg0rmriho" path="res://Items/gem.tres" id="14_t3vbn"]
 [ext_resource type="Resource" uid="uid://dsjot8ebsf5se" path="res://Items/apple.tres" id="15_j3imk"]
 

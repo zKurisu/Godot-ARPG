@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dbhv13lwe7daf"]
 
-[ext_resource type="Script" uid="uid://0e1m02e1kpt4" path="res://Levels/Scripts/player_spawn.gd" id="1_lyuil"]
+[ext_resource type="Script" uid="uid://lwcxoywcnnbx" path="res://Levels/Scripts/player_spawn.gd" id="1_lyuil"]
 [ext_resource type="Texture2D" uid="uid://cee2ltmkj8swx" path="res://Player/Sprites/PlayerSprite02.png" id="1_y6scc"]
 
 [node name="PlayerSpawn" type="Node2D" unique_id=1338848464]

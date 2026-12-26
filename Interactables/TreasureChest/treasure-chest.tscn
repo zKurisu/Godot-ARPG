@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://n40hgmqokliv"]
 
-[ext_resource type="Script" uid="uid://3vtjlymfl0t1" path="res://Interactables/TreasureChest/treasure-chest.gd" id="1_1wiyq"]
+[ext_resource type="Script" uid="uid://c0d3ep8a5hku6" path="res://Interactables/TreasureChest/treasure-chest.gd" id="1_1wiyq"]
 [ext_resource type="Texture2D" uid="uid://kkjd10x5kebp" path="res://Interactables/TreasureChest/treasure-chest.png" id="2_avjv6"]
 [ext_resource type="Texture2D" uid="uid://xv7vbfodkwkx" path="res://Items/Sprites/items.png" id="3_avjv6"]
 [ext_resource type="AudioStream" uid="uid://d27ahwr066hu1" path="res://Interactables/TreasureChest/treasure-open.wav" id="4_gkxf7"]

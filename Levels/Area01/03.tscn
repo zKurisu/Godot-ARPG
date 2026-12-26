@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cf5wpjwalb6uc"]
 
-[ext_resource type="Script" uid="uid://8spfp00ltn64" path="res://Levels/Scripts/level.gd" id="1_ryupc"]
+[ext_resource type="Script" uid="uid://dh2mhk6a5a0h6" path="res://Levels/Scripts/level.gd" id="1_ryupc"]
 [ext_resource type="PackedScene" uid="uid://pjosmpssrg55" path="res://TileMaps/grass_01.tscn" id="1_u4p58"]
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="2_diysa"]
 [ext_resource type="AudioStream" uid="uid://tc71plvobpu2" path="res://Levels/music/example_music_01.ogg" id="2_jvg0d"]

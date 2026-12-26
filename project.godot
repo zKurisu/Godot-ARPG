@@ -21,12 +21,12 @@ buses/default_bus_layout="uid://bmdqymf1ds3us"
 
 [autoload]
 
-AudioManager="*uid://dv2kgkcbtpxyr"
+AudioManager="*uid://dyf86bflj3c2v"
 LevelManager="*uid://dgvhphproswlq"
 PlayerHud="*uid://c2qudfadoekdx"
 PlayerManager="*uid://dta8or1guxmd4"
 SceneTransition="*uid://bu1cxxl11qpup"
-SaveManager="*uid://w1sn7watbxny"
+SaveManager="*res://00_Globals/global_save_manager.gd"
 PauseMenu="*uid://fft2clkfyt2x"
 DialogSystem="*uid://dalmgct7b53js"
 

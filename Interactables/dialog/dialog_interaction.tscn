@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://caduja2rgl2gk"]
 
 [ext_resource type="Texture2D" uid="uid://bcdddwg3xqqnx" path="res://Interactables/dialog/sprites/dialog_interactable.png" id="1_a5vth"]
-[ext_resource type="Script" uid="uid://bu8qn5i11dg3l" path="res://Interactables/dialog/scripts/dialog_interaction.gd" id="1_w4e83"]
+[ext_resource type="Script" uid="uid://cd3x1l0sixbnn" path="res://Interactables/dialog/scripts/dialog_interaction.gd" id="1_w4e83"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ijqy"]
 size = Vector2(44, 32)

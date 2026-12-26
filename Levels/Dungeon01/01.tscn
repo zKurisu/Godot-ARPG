@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c1hhbdugsfjen"]
 
 [ext_resource type="PackedScene" uid="uid://b5uxqkadlp5ta" path="res://TileMaps/dungeon_01.tscn" id="1_1jxiy"]
-[ext_resource type="Script" uid="uid://8spfp00ltn64" path="res://Levels/Scripts/level.gd" id="1_2la2r"]
+[ext_resource type="Script" uid="uid://dh2mhk6a5a0h6" path="res://Levels/Scripts/level.gd" id="1_2la2r"]
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="2_2la2r"]
 [ext_resource type="AudioStream" uid="uid://dbof075x47wc6" path="res://Levels/music/example_music_03.ogg" id="2_uejuh"]
 [ext_resource type="PackedScene" uid="uid://c8vv686s1e0db" path="res://Levels/level_transition.tscn" id="4_ux7ia"]

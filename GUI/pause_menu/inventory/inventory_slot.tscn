@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ceoaksai3yr1"]
 
-[ext_resource type="Script" uid="uid://d3suo2mfmm8ju" path="res://GUI/pause_menu/inventory/Scripts/inventory_slot_ui.gd" id="1_d72hl"]
+[ext_resource type="Script" uid="uid://b1vsp7m62ehwo" path="res://GUI/pause_menu/inventory/Scripts/inventory_slot_ui.gd" id="1_d72hl"]
 [ext_resource type="Texture2D" uid="uid://xv7vbfodkwkx" path="res://Items/Sprites/items.png" id="1_eqhwg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_h08pt"]

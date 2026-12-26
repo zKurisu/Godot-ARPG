@@ -15,8 +15,8 @@
 [ext_resource type="Script" uid="uid://dia3syv2g3jv5" path="res://Player/Scripts/state_stun.gd" id="11_dkpta"]
 [ext_resource type="PackedScene" uid="uid://chqll71vii5yb" path="res://GeneralNodes/HurtBox/hurt_box.tscn" id="13_p5o4e"]
 [ext_resource type="AudioStream" uid="uid://ycss18xxpr17" path="res://Player/Audio/hit_player.wav" id="14_gu6f8"]
-[ext_resource type="Script" uid="uid://pocmmd1m5ww7" path="res://Player/Scripts/push_area.gd" id="14_lfmf2"]
-[ext_resource type="Script" uid="uid://cyqbru5cl4rvd" path="res://Player/Scripts/abilities/abilities.gd" id="17_pisgm"]
+[ext_resource type="Script" uid="uid://f1lwjgy176so" path="res://Player/Scripts/push_area.gd" id="14_lfmf2"]
+[ext_resource type="Script" uid="uid://ve746r5nxuse" path="res://Player/Scripts/abilities/abilities.gd" id="17_pisgm"]
 [ext_resource type="PackedScene" uid="uid://k11ta605lnsq" path="res://GeneralNodes/ItemMagnet/item_magnet.tscn" id="18_b1ygp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8ijqy"]

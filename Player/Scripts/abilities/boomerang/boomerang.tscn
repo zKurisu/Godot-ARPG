@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ctsxh8u2wopyi"]
 
-[ext_resource type="Script" uid="uid://0f35gtt2nx8s" path="res://Player/Scripts/abilities/boomerang/boomerang.gd" id="1_3jryq"]
+[ext_resource type="Script" uid="uid://b3le5omep0reb" path="res://Player/Scripts/abilities/boomerang/boomerang.gd" id="1_3jryq"]
 [ext_resource type="Texture2D" uid="uid://cxnk0skf7sv00" path="res://Player/Sprites/boomerang.png" id="2_2beg1"]
 [ext_resource type="AudioStream" uid="uid://c7ibkumu6fjk4" path="res://Player/Audio/catch.wav" id="2_bmwnh"]
 [ext_resource type="PackedScene" uid="uid://xjojbl1e3882" path="res://GeneralNodes/HitBox/hit_box.tscn" id="3_cp8xi"]

@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dol1vmu5qfsat"]
 
 [ext_resource type="PackedScene" uid="uid://b5uxqkadlp5ta" path="res://TileMaps/dungeon_01.tscn" id="1_g237r"]
-[ext_resource type="Script" uid="uid://8spfp00ltn64" path="res://Levels/Scripts/level.gd" id="1_t4df7"]
+[ext_resource type="Script" uid="uid://dh2mhk6a5a0h6" path="res://Levels/Scripts/level.gd" id="1_t4df7"]
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="2_etfpf"]
 [ext_resource type="PackedScene" uid="uid://c8vv686s1e0db" path="res://Levels/level_transition.tscn" id="3_uxhjo"]
 [ext_resource type="PackedScene" uid="uid://c8wcg7eoiw2p7" path="res://Interactables/dungeon/locked_door.tscn" id="5_2wffi"]

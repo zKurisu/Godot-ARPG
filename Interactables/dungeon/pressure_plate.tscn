@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c04y20xn0hr4k"]
 
-[ext_resource type="Script" uid="uid://8ss3eimg8ro6" path="res://Interactables/dungeon/Scripts/pressure_plate.gd" id="1_71ifd"]
+[ext_resource type="Script" uid="uid://boocg4ng36o45" path="res://Interactables/dungeon/Scripts/pressure_plate.gd" id="1_71ifd"]
 [ext_resource type="Texture2D" uid="uid://dltqhcdetgsyn" path="res://Interactables/dungeon/dungeon_props.png" id="2_kew2w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mtb2d"]

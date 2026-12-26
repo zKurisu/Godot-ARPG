@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://caalgpggspp0m"]
 
-[ext_resource type="Script" uid="uid://ctys1ysfstepw" path="res://GeneralNodes/ItemDropper/iterm_dropper.gd" id="1_efu4v"]
+[ext_resource type="Script" uid="uid://cd8s3qfejujl5" path="res://GeneralNodes/ItemDropper/iterm_dropper.gd" id="1_efu4v"]
 [ext_resource type="AudioStream" uid="uid://7spd1ypfm51s" path="res://GeneralNodes/ItemDropper/dungeon_discovery.wav" id="2_afh5s"]
 [ext_resource type="PackedScene" uid="uid://b63x1qfcuae0l" path="res://GeneralNodes/PersistenDataHandler/persisten_data_handler.tscn" id="2_cieq7"]
 

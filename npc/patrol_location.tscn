@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d31ayrd2auxyg"]
 
-[ext_resource type="Script" uid="uid://chb4cw3py5cb0" path="res://npc/scripts/patrol_location.gd" id="1_xdeq0"]
+[ext_resource type="Script" uid="uid://dn11u7byekotk" path="res://npc/scripts/patrol_location.gd" id="1_xdeq0"]
 
 [sub_resource type="Gradient" id="Gradient_ipyvv"]
 offsets = PackedFloat32Array(0.37890625, 0.7890625, 1)

@@ -17,8 +17,6 @@ var current_location_index: int = 0
 var target: PatrolLocation
 
 var has_started: bool = false
-var last_phase: String = ""
-var direction: Vector2
 
 @onready var timer: Timer = $Timer
 
@@ -28,18 +26,24 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		child_entered_tree.connect(gather_patrol_locations)
 		child_order_changed.connect(gather_patrol_locations)
-	super()
-	if patrol_locations.size() == 0:
-		process_mode = Node.PROCESS_MODE_DISABLED
 		return
+	super()
+	if npc == null or patrol_locations.size() < 2:
+		set_physics_process(false)
+		return
+	process_physics_priority = npc.process_physics_priority - 1
 	target = patrol_locations[0]
 
 
-func _process(delta: float) -> void:
-	if Engine.is_editor_hint():
+func _physics_process(_delta: float) -> void:
+	if Engine.is_editor_hint() or not has_started:
+		return
+	if not npc.do_behavior or not timer.is_stopped():
 		return
 	if npc.global_position.distance_to(target.target_position) < 1:
 		idle_phase()
+	else:
+		walk_phase()
 
 
 func gather_patrol_locations(_n: Node = null) -> void:
@@ -98,7 +102,6 @@ func idle_phase() -> void:
 	if wait_time > 0:
 		timer.start(wait_time)
 		await timer.timeout
-	# await get_tree().create_timer(wait_time).timeout
 	if npc.do_behavior == false:
 		return
 
@@ -108,7 +111,9 @@ func idle_phase() -> void:
 func walk_phase() -> void:
 	npc.state = "walk"
 	npc.update_direction(target.target_position)
-	npc.velocity = walk_speed * npc.direction
+	var distance: float = npc.global_position.distance_to(target.target_position)
+	var speed: float = minf(walk_speed, distance / get_physics_process_delta_time())
+	npc.velocity = speed * npc.direction
 	npc.update_animation()
 
 

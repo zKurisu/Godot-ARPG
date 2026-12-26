@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://c0rcwljp5dxid"]
 
 [ext_resource type="PackedScene" uid="uid://pjosmpssrg55" path="res://TileMaps/grass_01.tscn" id="1_ubo40"]
-[ext_resource type="Script" uid="uid://8spfp00ltn64" path="res://Levels/Scripts/level.gd" id="1_weexd"]
+[ext_resource type="Script" uid="uid://dh2mhk6a5a0h6" path="res://Levels/Scripts/level.gd" id="1_weexd"]
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="2_r6j7v"]
 [ext_resource type="PackedScene" uid="uid://dl5vcyjj1xbno" path="res://Items/item_pickup/item_pickup.tscn" id="3_r0wu2"]
 [ext_resource type="PackedScene" uid="uid://dgwbjiph282" path="res://Enemies/Goblin/goblin.tscn" id="4_weexd"]

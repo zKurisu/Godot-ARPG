@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://77dx84ir7nlj"]
 
 [ext_resource type="PackedScene" uid="uid://pjosmpssrg55" path="res://TileMaps/grass_01.tscn" id="1_fyope"]
-[ext_resource type="Script" uid="uid://8spfp00ltn64" path="res://Levels/Scripts/level.gd" id="1_tek06"]
+[ext_resource type="Script" uid="uid://dh2mhk6a5a0h6" path="res://Levels/Scripts/level.gd" id="1_tek06"]
 [ext_resource type="AudioStream" uid="uid://tc71plvobpu2" path="res://Levels/music/example_music_01.ogg" id="2_wi5as"]
 [ext_resource type="PackedScene" uid="uid://clylo5ah271yn" path="res://GeneralNodes/Props/Plants/plant.tscn" id="2_x70af"]
 [ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="3_tek06"]
@@ -11,12 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://k14lanhf3no4" path="res://npc/npc_behavior_wander.tscn" id="8_ua1y0"]
 [ext_resource type="Resource" uid="uid://v30ayv8qjfae" path="res://npc/00_npcs/npc_02.tres" id="10_krbdk"]
 [ext_resource type="PackedScene" uid="uid://caduja2rgl2gk" path="res://Interactables/dialog/dialog_interaction.tscn" id="10_r3wde"]
-[ext_resource type="Script" uid="uid://bqaig2s17mpkc" path="res://Interactables/dialog/scripts/dialog_text.gd" id="11_isjcn"]
+[ext_resource type="Script" uid="uid://7anx41pynmcv" path="res://Interactables/dialog/scripts/dialog_text.gd" id="11_isjcn"]
 [ext_resource type="PackedScene" uid="uid://dnu2e7srrpr5n" path="res://npc/npc_behavior_patrol.tscn" id="11_sci0f"]
 [ext_resource type="Resource" uid="uid://bdab7nbe1rl0i" path="res://npc/00_npcs/00_hero.tres" id="12_mxs1d"]
 [ext_resource type="PackedScene" uid="uid://d31ayrd2auxyg" path="res://npc/patrol_location.tscn" id="12_r3wde"]
-[ext_resource type="Script" uid="uid://7l7xsknaoka8" path="res://Interactables/dialog/scripts/dialog_choice.gd" id="16_xiy2e"]
-[ext_resource type="Script" uid="uid://dxq1ime3bskty" path="res://Interactables/dialog/scripts/dialog_branch.gd" id="17_j3pfp"]
+[ext_resource type="Script" uid="uid://f8g20aiogk5" path="res://Interactables/dialog/scripts/dialog_choice.gd" id="16_xiy2e"]
+[ext_resource type="Script" uid="uid://b0qqa0f8wo5ah" path="res://Interactables/dialog/scripts/dialog_branch.gd" id="17_j3pfp"]
 
 [node name="02" type="Node2D" unique_id=1787365407]
 script = ExtResource("1_tek06")
@@ -29,22 +29,22 @@ tile_map_data = PackedByteArray("AAD/////AAACAAQAAAD//wAAAAACAAUAAAAAAP//AAADAAQ
 position = Vector2(247, 160)
 
 [node name="Plant" parent="." unique_id=1695913653 instance=ExtResource("2_x70af")]
-position = Vector2(83, 86)
+position = Vector2(368, 109)
 
 [node name="Plant2" parent="." unique_id=23189887 instance=ExtResource("2_x70af")]
 position = Vector2(122, 142)
 
 [node name="Plant3" parent="." unique_id=1497434783 instance=ExtResource("2_x70af")]
-position = Vector2(83, 141)
+position = Vector2(405, 199)
 
 [node name="Plant4" parent="." unique_id=1846599679 instance=ExtResource("2_x70af")]
-position = Vector2(120, 114)
+position = Vector2(91, 232)
 
 [node name="Plant5" parent="." unique_id=917993403 instance=ExtResource("2_x70af")]
 position = Vector2(120, 87)
 
 [node name="Plant6" parent="." unique_id=2001788150 instance=ExtResource("2_x70af")]
-position = Vector2(82, 116)
+position = Vector2(59, 121)
 
 [node name="LevelTransition" parent="." unique_id=1784235356 instance=ExtResource("5_mwxiv")]
 position = Vector2(256, -32)
@@ -61,20 +61,112 @@ wander_range = 3
 [node name="DialogInteraction" parent="NPC" unique_id=1033083447 instance=ExtResource("10_r3wde")]
 process_mode = 3
 
-[node name="DialogText" type="Node" parent="NPC/DialogInteraction" unique_id=777801252]
+[node name="Greeting" type="Node" parent="NPC/DialogInteraction"]
 script = ExtResource("11_isjcn")
-text = "Hello"
+text = "嘘，脚步轻些。我刚把这片花丛哄安静。"
 npc_info = ExtResource("8_jeo2k")
-metadata/_custom_type_script = "uid://bqaig2s17mpkc"
 
-[node name="DialogText2" type="Node" parent="NPC/DialogInteraction" unique_id=391197796]
+[node name="PlayerGreeting" type="Node" parent="NPC/DialogInteraction"]
 script = ExtResource("11_isjcn")
+text = "花也会闹脾气？"
 npc_info = ExtResource("12_mxs1d")
-metadata/_custom_type_script = "uid://bqaig2s17mpkc"
 
-[node name="DialogText3" type="Node" parent="NPC/DialogInteraction" unique_id=848474367]
+[node name="Invitation" type="Node" parent="NPC/DialogInteraction"]
 script = ExtResource("11_isjcn")
-metadata/_custom_type_script = "uid://bqaig2s17mpkc"
+text = "人一着急就挥剑，它们当然不高兴。你来问路，还是看花？"
+npc_info = ExtResource("8_jeo2k")
+
+[node name="DialogChoice" type="Node" parent="NPC/DialogInteraction"]
+script = ExtResource("16_xiy2e")
+
+[node name="AskDirections" type="Node" parent="NPC/DialogInteraction/DialogChoice"]
+script = ExtResource("17_j3pfp")
+text = "我想去北边的遗迹。"
+
+[node name="PlayerQuestion" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskDirections"]
+script = ExtResource("11_isjcn")
+text = "我想去北边的遗迹，该从哪里走？"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="Directions" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskDirections"]
+script = ExtResource("11_isjcn")
+text = "先沿北边的小路回到岔路，再往北走。洛恩巡路时常望着那边。"
+npc_info = ExtResource("8_jeo2k")
+
+[node name="PlayerConcern" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskDirections"]
+script = ExtResource("11_isjcn")
+text = "他在担心什么？"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="Farewell" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskDirections"]
+script = ExtResource("11_isjcn")
+text = "他嘴上只说路不好走。真想知道，就亲自问他吧。"
+npc_info = ExtResource("8_jeo2k")
+
+[node name="AskFlowers" type="Node" parent="NPC/DialogInteraction/DialogChoice"]
+script = ExtResource("17_j3pfp")
+text = "我想听听花的故事。"
+
+[node name="PlayerQuestion" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers"]
+script = ExtResource("11_isjcn")
+text = "这些花有什么特别的？"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="FlowerStory" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers"]
+script = ExtResource("11_isjcn")
+text = "去年风大，它们全倒了。今年却又开了，一朵也没跟我商量。"
+npc_info = ExtResource("8_jeo2k")
+
+[node name="PlayerThought" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers"]
+script = ExtResource("11_isjcn")
+text = "听起来，它们比我勇敢。"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="Question" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers"]
+script = ExtResource("11_isjcn")
+text = "勇敢也不一定要往危险里走。你觉得呢？"
+npc_info = ExtResource("8_jeo2k")
+
+[node name="ChoosePace" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers"]
+script = ExtResource("16_xiy2e")
+
+[node name="GoExplore" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace"]
+script = ExtResource("17_j3pfp")
+text = "我还是想去看看。"
+
+[node name="PlayerDecision" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/GoExplore"]
+script = ExtResource("11_isjcn")
+text = "我还是想去看看。不过，这次会看清脚下。"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="Farewell" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/GoExplore"]
+script = ExtResource("11_isjcn")
+text = "那就替我记住回来的路。等花再开，你还得来听我唠叨。"
+npc_info = ExtResource("8_jeo2k")
+
+[node name="PlayerFarewell" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/GoExplore"]
+script = ExtResource("11_isjcn")
+text = "一言为定。"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="TakeItSlow" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace"]
+script = ExtResource("17_j3pfp")
+text = "今天先慢慢走。"
+
+[node name="PlayerDecision" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/TakeItSlow"]
+script = ExtResource("11_isjcn")
+text = "今天先慢慢走，免得错过路边的花。"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="Farewell" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/TakeItSlow"]
+script = ExtResource("11_isjcn")
+text = "这就对了。赶路的人那么多，总得有人看看它们。"
+npc_info = ExtResource("8_jeo2k")
+
+[node name="PlayerFarewell" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/TakeItSlow"]
+script = ExtResource("11_isjcn")
+text = "那我先把剑收好。"
+npc_info = ExtResource("12_mxs1d")
 
 [node name="NPC2" parent="." unique_id=1590616122 instance=ExtResource("7_icgqb")]
 position = Vector2(352, 229)
@@ -103,40 +195,114 @@ wait_time = 1.0
 
 [node name="DialogInteraction" parent="NPC2" unique_id=688695089 instance=ExtResource("10_r3wde")]
 
-[node name="DialogText" type="Node" parent="NPC2/DialogInteraction" unique_id=778278523]
+[node name="Greeting" type="Node" parent="NPC2/DialogInteraction"]
 script = ExtResource("11_isjcn")
-text = "Placeholder textssss"
+text = "停一下。北边的路有动静，你准备往哪儿走？"
+npc_info = ExtResource("10_krbdk")
+
+[node name="PlayerGreeting" type="Node" parent="NPC2/DialogInteraction"]
+script = ExtResource("11_isjcn")
+text = "还没决定。你一直在这里巡路？"
 npc_info = ExtResource("12_mxs1d")
-metadata/_custom_type_script = "uid://bqaig2s17mpkc"
 
-[node name="DialogChoice" type="Node" parent="NPC2/DialogInteraction" unique_id=677501757]
+[node name="Invitation" type="Node" parent="NPC2/DialogInteraction"]
+script = ExtResource("11_isjcn")
+text = "走完这一圈，才知道哪处脚印是新添的。你想问什么？"
+npc_info = ExtResource("10_krbdk")
+
+[node name="DialogChoice" type="Node" parent="NPC2/DialogInteraction"]
 script = ExtResource("16_xiy2e")
-metadata/_custom_type_script = "uid://7l7xsknaoka8"
 
-[node name="DialogBranch" type="Node" parent="NPC2/DialogInteraction/DialogChoice" unique_id=2008985092]
+[node name="AskRuins" type="Node" parent="NPC2/DialogInteraction/DialogChoice"]
 script = ExtResource("17_j3pfp")
-text = "Yes"
-metadata/_custom_type_script = "uid://dxq1ime3bskty"
+text = "遗迹里要留意什么？"
 
-[node name="DialogText" type="Node" parent="NPC2/DialogInteraction/DialogChoice/DialogBranch" unique_id=1778628055]
+[node name="PlayerQuestion" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins"]
 script = ExtResource("11_isjcn")
-text = "thank you hero"
-npc_info = ExtResource("10_krbdk")
-metadata/_custom_type_script = "uid://bqaig2s17mpkc"
+text = "如果我进遗迹，有什么要留意的？"
+npc_info = ExtResource("12_mxs1d")
 
-[node name="DialogText2" type="Node" parent="NPC2/DialogInteraction/DialogChoice/DialogBranch" unique_id=2022886027]
+[node name="Advice" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins"]
 script = ExtResource("11_isjcn")
-text = "be careful"
+text = "别只盯着门。地上的踏板、能推的石像，往往才是开路的办法。"
 npc_info = ExtResource("10_krbdk")
-metadata/_custom_type_script = "uid://bqaig2s17mpkc"
 
-[node name="DialogBranch2" type="Node" parent="NPC2/DialogInteraction/DialogChoice" unique_id=1276569255]
+[node name="PlayerThought" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins"]
+script = ExtResource("11_isjcn")
+text = "看来不是什么都能用剑解决。"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="Question" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins"]
+script = ExtResource("11_isjcn")
+text = "能平安回来，比走得快重要。你准备好了？"
+npc_info = ExtResource("10_krbdk")
+
+[node name="ChoosePreparation" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins"]
+script = ExtResource("16_xiy2e")
+
+[node name="ReadyToGo" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation"]
 script = ExtResource("17_j3pfp")
-text = "No"
-metadata/_custom_type_script = "uid://dxq1ime3bskty"
+text = "我准备好了。"
 
-[node name="DialogText" type="Node" parent="NPC2/DialogInteraction/DialogChoice/DialogBranch2" unique_id=1230879880]
+[node name="PlayerDecision" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/ReadyToGo"]
 script = ExtResource("11_isjcn")
-text = "....."
+text = "准备好了。我会先观察，再动手。"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="Farewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/ReadyToGo"]
+script = ExtResource("11_isjcn")
+text = "很好。真遇到走不通的路，就退回来重新看看。"
 npc_info = ExtResource("10_krbdk")
-metadata/_custom_type_script = "uid://bqaig2s17mpkc"
+
+[node name="PlayerFarewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/ReadyToGo"]
+script = ExtResource("11_isjcn")
+text = "回来的时候，我给你讲里面的见闻。"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="PracticeFirst" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation"]
+script = ExtResource("17_j3pfp")
+text = "我先在附近练练。"
+
+[node name="PlayerDecision" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/PracticeFirst"]
+script = ExtResource("11_isjcn")
+text = "我先在附近练练，熟悉剑和脚步。"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="Farewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/PracticeFirst"]
+script = ExtResource("11_isjcn")
+text = "明智。别把花丛当靶子，拉拉会追着你念一整天。"
+npc_info = ExtResource("10_krbdk")
+
+[node name="PlayerFarewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/PracticeFirst"]
+script = ExtResource("11_isjcn")
+text = "那我可不想领教。"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="AskPatrol" type="Node" parent="NPC2/DialogInteraction/DialogChoice"]
+script = ExtResource("17_j3pfp")
+text = "为什么不歇一会儿？"
+
+[node name="PlayerQuestion" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskPatrol"]
+script = ExtResource("11_isjcn")
+text = "你一直绕圈，不累吗？"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="PatrolStory" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskPatrol"]
+script = ExtResource("11_isjcn")
+text = "累。但我多走一圈，路过的人就能少担心一点。"
+npc_info = ExtResource("10_krbdk")
+
+[node name="PlayerConcern" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskPatrol"]
+script = ExtResource("11_isjcn")
+text = "拉拉也知道你这么想？"
+npc_info = ExtResource("12_mxs1d")
+
+[node name="Farewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskPatrol"]
+script = ExtResource("11_isjcn")
+text = "她只说我把小路走窄了。等你回来，也替我看看这条路吧。"
+npc_info = ExtResource("10_krbdk")
+
+[node name="PlayerFarewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskPatrol"]
+script = ExtResource("11_isjcn")
+text = "好。到时换你听我的脚步声。"
+npc_info = ExtResource("12_mxs1d")
