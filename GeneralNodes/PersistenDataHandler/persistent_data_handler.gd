@@ -12,6 +12,7 @@ func _ready() -> void:
 
 func set_value() -> void:
 	SaveManager.add_persistent_value(_get_name())
+	value = true
 
 
 func get_value() -> void:
@@ -20,4 +21,8 @@ func get_value() -> void:
 
 
 func _get_name() -> String:
-	return get_tree().current_scene.scene_file_path + "/" + get_parent().name + "/" + name
+	var level: Node = get_parent()
+	while level != null and not level is Level:
+		level = level.get_parent()
+	assert(level != null, "Persistent data must belong to a level")
+	return level.scene_file_path + "/" + get_parent().name + "/" + name

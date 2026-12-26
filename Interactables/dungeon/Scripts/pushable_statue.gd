@@ -14,6 +14,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _set_push(value: Vector2) -> void:
+	if push_direction == value:
+		return
 	push_direction = value
 	if push_direction == Vector2.ZERO:
 		audio.stop()

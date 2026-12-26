@@ -81,12 +81,12 @@ func update_hp(delta: int) -> void:
 
 func make_invulnerable(_duration: float) -> void:
 	invulnerable = true
-	hurt_box.monitorable = false
+	hurt_box.set_deferred("monitorable", false)
 
 	await get_tree().create_timer(_duration).timeout
 
 	invulnerable = false
-	hurt_box.monitorable = true
+	hurt_box.set_deferred("monitorable", true)
 
 
 func _take_damage(hit_box: HitBox) -> void:

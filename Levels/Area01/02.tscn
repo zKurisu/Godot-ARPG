@@ -1,308 +1,323 @@
 [gd_scene format=4 uid="uid://77dx84ir7nlj"]
 
-[ext_resource type="PackedScene" uid="uid://pjosmpssrg55" path="res://TileMaps/grass_01.tscn" id="1_fyope"]
-[ext_resource type="Script" uid="uid://dh2mhk6a5a0h6" path="res://Levels/Scripts/level.gd" id="1_tek06"]
-[ext_resource type="AudioStream" uid="uid://tc71plvobpu2" path="res://Levels/music/example_music_01.ogg" id="2_wi5as"]
-[ext_resource type="PackedScene" uid="uid://clylo5ah271yn" path="res://GeneralNodes/Props/Plants/plant.tscn" id="2_x70af"]
-[ext_resource type="PackedScene" uid="uid://dbhv13lwe7daf" path="res://Levels/player_spawn.tscn" id="3_tek06"]
-[ext_resource type="PackedScene" uid="uid://c8vv686s1e0db" path="res://Levels/level_transition.tscn" id="5_mwxiv"]
-[ext_resource type="PackedScene" uid="uid://dvhdmorcq4463" path="res://npc/npc.tscn" id="7_icgqb"]
-[ext_resource type="Resource" uid="uid://dhnhdvlxi5yab" path="res://npc/00_npcs/npc_01.tres" id="8_jeo2k"]
-[ext_resource type="PackedScene" uid="uid://k14lanhf3no4" path="res://npc/npc_behavior_wander.tscn" id="8_ua1y0"]
-[ext_resource type="Resource" uid="uid://v30ayv8qjfae" path="res://npc/00_npcs/npc_02.tres" id="10_krbdk"]
-[ext_resource type="PackedScene" uid="uid://caduja2rgl2gk" path="res://Interactables/dialog/dialog_interaction.tscn" id="10_r3wde"]
-[ext_resource type="Script" uid="uid://7anx41pynmcv" path="res://Interactables/dialog/scripts/dialog_text.gd" id="11_isjcn"]
-[ext_resource type="PackedScene" uid="uid://dnu2e7srrpr5n" path="res://npc/npc_behavior_patrol.tscn" id="11_sci0f"]
-[ext_resource type="Resource" uid="uid://bdab7nbe1rl0i" path="res://npc/00_npcs/00_hero.tres" id="12_mxs1d"]
-[ext_resource type="PackedScene" uid="uid://d31ayrd2auxyg" path="res://npc/patrol_location.tscn" id="12_r3wde"]
-[ext_resource type="Script" uid="uid://f8g20aiogk5" path="res://Interactables/dialog/scripts/dialog_choice.gd" id="16_xiy2e"]
-[ext_resource type="Script" uid="uid://b0qqa0f8wo5ah" path="res://Interactables/dialog/scripts/dialog_branch.gd" id="17_j3pfp"]
+[ext_resource type="PackedScene" path="res://Levels/player_spawn.tscn" id="spawn"]
+[ext_resource type="PackedScene" path="res://Levels/level_transition.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://GeneralNodes/Props/Plants/plant.tscn" id="plant"]
+[ext_resource type="Script" path="res://Levels/Campaign/campaign_guide.gd" id="guide_logic"]
+[ext_resource type="Resource" path="res://npc/00_npcs/npc_01.tres" id="lala"]
+[ext_resource type="PackedScene" path="res://npc/npc.tscn" id="npc"]
+[ext_resource type="PackedScene" path="res://npc/npc_behavior_wander.tscn" id="wander"]
+[ext_resource type="PackedScene" path="res://Interactables/dialog/dialog_interaction.tscn" id="dialogue"]
+[ext_resource type="Script" path="res://Interactables/dialog/scripts/dialog_text.gd" id="line"]
+[ext_resource type="Resource" path="res://npc/00_npcs/00_hero.tres" id="hero"]
+[ext_resource type="Script" path="res://Interactables/dialog/scripts/dialog_choice.gd" id="choice"]
+[ext_resource type="Script" path="res://Interactables/dialog/scripts/dialog_branch.gd" id="branch"]
+[ext_resource type="Resource" path="res://npc/00_npcs/npc_02.tres" id="loren"]
+[ext_resource type="PackedScene" path="res://npc/npc_behavior_patrol.tscn" id="patrol"]
+[ext_resource type="PackedScene" path="res://npc/patrol_location.tscn" id="waypoint"]
+[ext_resource type="Resource" path="res://Items/potion.tres" id="potion"]
+[ext_resource type="PackedScene" path="res://Interactables/TreasureChest/treasure-chest.tscn" id="chest"]
+[ext_resource type="Script" path="res://Levels/Campaign/campaign_level.gd" id="level"]
+[ext_resource type="TileSet" path="res://TileMaps/Campaign/grass.tres" id="grass"]
+[ext_resource type="Script" path="res://TileMaps/level_tile_map.gd" id="map_script"]
+[ext_resource type="AudioStream" path="res://Levels/music/example_music_01.ogg" id="music_out"]
 
-[node name="02" type="Node2D" unique_id=1787365407]
-script = ExtResource("1_tek06")
-music = ExtResource("2_wi5as")
+[node name="02" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("level")
+music = ExtResource("music_out")
+area_title = "风铃营地"
+objective = "先与拉拉、洛恩交谈；从北口前往遗迹。"
 
-[node name="Grass-02" parent="." unique_id=744121813 instance=ExtResource("1_fyope")]
-tile_map_data = PackedByteArray("AAD/////AAACAAQAAAD//wAAAAACAAUAAAAAAP//AAADAAQAAAAAAAAAAAADAAUAAAABAP//AAAEAAQAAAABAAAAAAAEAAUAAAACAP//AAACAAQAAAACAAAAAAACAAUAAAADAP//AAADAAQAAAADAAAAAAADAAUAAAAEAP//AAAEAAQAAAAEAAAAAAAEAAUAAAAFAP//AAANAAYAAAAFAAAAAAACAAUAAAAGAP//AAAOAAYAAAAGAAAAAAAJAAcAAAAHAP//AAAAAAAAAAAHAAAAAAAAAAAAAAAIAP//AAAAAAAAAAAIAAAAAAAAAAAAAAAJAP//AAAKAAYAAAAJAAAAAAAJAAYAAAAKAP//AAAEAAQAAAAKAAAAAAAEAAUAAAALAP//AAACAAQAAAALAAAAAAACAAUAAAAMAP//AAADAAQAAAAMAAAAAAADAAUAAAANAP//AAACAAQAAAANAAAAAAACAAUAAAAOAP//AAADAAQAAAAOAAAAAAADAAUAAAAPAP//AAAEAAQAAAAPAAAAAAAEAAUAAAD//wEAAAACAAYAAAAAAAEAAAADAAYAAAABAAEAAAAEAAYAAAACAAEAAAACAAYAAAADAAEAAAADAAYAAAAEAAEAAAAEAAYAAAAFAAEAAAACAAYAAAAGAAEAAAAOAAcAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAKAAcAAAAKAAEAAAAEAAYAAAALAAEAAAACAAYAAAAMAAEAAAADAAYAAAANAAEAAAACAAYAAAAOAAEAAAADAAYAAAAPAAEAAAAEAAYAAAD//wIAAAANAAQAAAAAAAIAAAAOAAQAAAAAAAMAAAAOAAUAAAAAAAQAAAAOAAUAAAAAAAUAAAAOAAUAAAAAAAYAAAAOAAUAAAAAAAcAAAAOAAUAAAAAAAgAAAAOAAUAAAAAAAkAAAAOAAUAAAD//wMAAAANAAUAAAD//wQAAAANAAUAAAD//wUAAAANAAUAAAD//wYAAAANAAUAAAD//wcAAAANAAUAAAD//wgAAAANAAUAAAD//wkAAAANAAUAAAABAAkAAAAKAAQAAAAGAAkAAAALAAQAAAACAAkAAAALAAQAAAADAAkAAAALAAQAAAAEAAkAAAAMAAQAAAAFAAkAAAANAAQAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAIAAAAKAAQAAAAPAAIAAAALAAQAAAAOAAMAAAAKAAUAAAAOAAQAAAAKAAUAAAAPAAMAAAALAAUAAAAPAAQAAAALAAUAAAAJAAkAAAAMAAQAAAAKAAkAAAALAAQAAAALAAkAAAAMAAQAAAAMAAkAAAANAAQAAAANAAkAAAAOAAQAAAAOAAgAAAAKAAUAAAAOAAkAAAAKAAUAAAAPAAgAAAALAAUAAAAPAAkAAAALAAUAAAAOAAUAAAAKAAUAAAAPAAUAAAALAAUAAAAPAAYAAAALAAUAAAAOAAYAAAAKAAUAAAAOAAcAAAAKAAUAAAAPAAcAAAALAAUAAAAHAAkAAAAMAAQAAAAIAAkAAAALAAQAAAA=")
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -3
+tile_set = ExtResource("grass")
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAADAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAACAAAAAAAAAAUAAAABAAAAAAAAAAYAAAADAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAABAAEAAAAAAAkAAAAAAAAAAAAAAAoAAAACAAAAAAAAAAsAAAAAAAAAAAAAAAwAAAADAAAAAAAAAA0AAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA8AAAADAAAAAAAAABAAAAAAAAAAAAAAABEAAAABAAAAAAABAAAAAAACAAEAAAABAAEAAAACAAAAAAABAAIAAAAAAAAAAAABAAMAAAACAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAABAAAAAAABAAcAAAAAAAAAAAABAAgAAAADAAAAAAABAAkAAAADAAAAAAABAAoAAAAAAAAAAAABAAsAAAACAAAAAAABAAwAAAADAAAAAAABAA0AAAAAAAAAAAABAA4AAAAAAAAAAAABAA8AAAACAAAAAAABABAAAAAAAAAAAAABABEAAAACAAAAAAACAAAAAAABAAAAAAACAAEAAAAAAAAAAAACAAIAAAADAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAABAAAAAAACAAcAAAABAAAAAAACAAgAAAABAAEAAAACAAkAAAAAAAAAAAACAAoAAAABAAAAAAACAAsAAAAAAAAAAAACAAwAAAADAAAAAAACAA0AAAAAAAAAAAACAA4AAAAAAAAAAAACAA8AAAAAAAAAAAACABAAAAAAAAAAAAACABEAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAABAAAAAAADAAIAAAAAAAAAAAADAAMAAAACAAAAAAADAAQAAAAAAAAAAAADAAUAAAACAAAAAAADAAYAAAACAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAADAAAAAAADAAoAAAACAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAADAA0AAAABAAAAAAADAA4AAAACAAAAAAADAA8AAAAAAAAAAAADABAAAAAAAAAAAAADABEAAAAAAAAAAAAEAAAAAAADAAAAAAAEAAEAAAACAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAMAAAAAAAEAAgAAAAMAAEAAAAEAAkAAAAMAAEAAAAEAAoAAAAMAAEAAAAEAAsAAAAMAAMAAAAEAAwAAAACAAAAAAAEAA0AAAAAAAAAAAAEAA4AAAAAAAAAAAAEAA8AAAAAAAAAAAAEABAAAAACAAAAAAAEABEAAAACAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAADAAAAAAAFAAMAAAACAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAADAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAOAAAAAAAFAAgAAAANAAIAAAAFAAkAAAANAAIAAAAFAAoAAAANAAIAAAAFAAsAAAANAAMAAAAFAAwAAAAAAAAAAAAFAA0AAAAAAAAAAAAFAA4AAAACAAAAAAAFAA8AAAAAAAAAAAAFABAAAAAAAAAAAAAFABEAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAADAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAOAAAAAAAGAAgAAAANAAIAAAAGAAkAAAANAAIAAAAGAAoAAAANAAIAAAAGAAsAAAANAAMAAAAGAAwAAAACAAAAAAAGAA0AAAABAAAAAAAGAA4AAAAAAAAAAAAGAA8AAAAAAAAAAAAGABAAAAABAAAAAAAGABEAAAAAAAAAAAAHAAAAAAACAAAAAAAHAAEAAAACAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAOAAAAAAAHAAgAAAANAAIAAAAHAAkAAAANAAIAAAAHAAoAAAANAAIAAAAHAAsAAAANAAMAAAAHAAwAAAADAAAAAAAHAA0AAAAAAAAAAAAHAA4AAAAAAAAAAAAHAA8AAAAAAAAAAAAHABAAAAAAAAAAAAAHABEAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAABAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAPAAAAAAAIAAgAAAAKAAEAAAAIAAkAAAANAAIAAAAIAAoAAAAKAAIAAAAIAAsAAAAPAAMAAAAIAAwAAAADAAAAAAAIAA0AAAADAAAAAAAIAA4AAAAAAAAAAAAIAA8AAAAAAAAAAAAIABAAAAADAAAAAAAIABEAAAACAAAAAAAJAAAAAAADAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAABAAEAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAADAAAAAAAJAAcAAAABAAAAAAAJAAgAAAAOAAAAAAAJAAkAAAANAAIAAAAJAAoAAAANAAMAAAAJAAsAAAAAAAAAAAAJAAwAAAABAAAAAAAJAA0AAAAAAAAAAAAJAA4AAAAAAAAAAAAJAA8AAAACAAAAAAAJABAAAAAAAAAAAAAJABEAAAAAAAAAAAAKAAAAAAAMAAEAAAAKAAEAAAAMAAEAAAAKAAIAAAAMAAEAAAAKAAMAAAAMAAEAAAAKAAQAAAAMAAEAAAAKAAUAAAAMAAEAAAAKAAYAAAAMAAEAAAAKAAcAAAAMAAEAAAAKAAgAAAAJAAEAAAAKAAkAAAANAAIAAAAKAAoAAAAJAAIAAAAKAAsAAAAMAAEAAAAKAAwAAAAMAAEAAAAKAA0AAAAMAAEAAAAKAA4AAAAMAAMAAAAKAA8AAAAAAAAAAAAKABAAAAAAAAAAAAAKABEAAAADAAAAAAALAAAAAAANAAIAAAALAAEAAAANAAIAAAALAAIAAAANAAIAAAALAAMAAAANAAIAAAALAAQAAAANAAIAAAALAAUAAAANAAIAAAALAAYAAAANAAIAAAALAAcAAAANAAIAAAALAAgAAAANAAIAAAALAAkAAAANAAIAAAALAAoAAAANAAIAAAALAAsAAAANAAIAAAALAAwAAAANAAIAAAALAA0AAAANAAIAAAALAA4AAAANAAMAAAALAA8AAAADAAAAAAALABAAAAAAAAAAAAALABEAAAABAAAAAAAMAAAAAAAPAAIAAAAMAAEAAAAPAAIAAAAMAAIAAAAPAAIAAAAMAAMAAAAPAAIAAAAMAAQAAAAPAAIAAAAMAAUAAAAPAAIAAAAMAAYAAAAPAAIAAAAMAAcAAAAPAAIAAAAMAAgAAAAKAAEAAAAMAAkAAAANAAIAAAAMAAoAAAAKAAIAAAAMAAsAAAAPAAIAAAAMAAwAAAAPAAIAAAAMAA0AAAAPAAIAAAAMAA4AAAAPAAMAAAAMAA8AAAAAAAAAAAAMABAAAAAAAAAAAAAMABEAAAAAAAAAAAANAAAAAAABAAAAAAANAAEAAAAAAAAAAAANAAIAAAABAAAAAAANAAMAAAACAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAOAAAAAAANAAkAAAANAAIAAAANAAoAAAANAAMAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAANAA4AAAACAAAAAAANAA8AAAAAAAAAAAANABAAAAACAAAAAAANABEAAAABAAAAAAAOAAAAAAAAAAAAAAAOAAEAAAABAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAABAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAOAAAAAAAOAAkAAAANAAIAAAAOAAoAAAANAAMAAAAOAAsAAAAAAAAAAAAOAAwAAAAAAAAAAAAOAA0AAAAAAAAAAAAOAA4AAAAAAAAAAAAOAA8AAAADAAAAAAAOABAAAAACAAAAAAAOABEAAAAAAAAAAAAPAAAAAAACAAAAAAAPAAEAAAACAAAAAAAPAAIAAAADAAAAAAAPAAMAAAACAAAAAAAPAAQAAAAAAAAAAAAPAAUAAAABAAAAAAAPAAYAAAAMAAAAAAAPAAcAAAAMAAEAAAAPAAgAAAAJAAEAAAAPAAkAAAANAAIAAAAPAAoAAAAJAAIAAAAPAAsAAAAMAAMAAAAPAAwAAAACAAAAAAAPAA0AAAAAAAAAAAAPAA4AAAADAAAAAAAPAA8AAAAAAAAAAAAPABAAAAAAAAAAAAAPABEAAAABAAAAAAAQAAAAAAACAAAAAAAQAAEAAAADAAAAAAAQAAIAAAABAAAAAAAQAAMAAAAAAAAAAAAQAAQAAAAAAAAAAAAQAAUAAAABAAAAAAAQAAYAAAAOAAAAAAAQAAcAAAANAAIAAAAQAAgAAAANAAIAAAAQAAkAAAANAAIAAAAQAAoAAAANAAIAAAAQAAsAAAANAAMAAAAQAAwAAAAAAAAAAAAQAA0AAAAAAAAAAAAQAA4AAAAAAAAAAAAQAA8AAAAAAAAAAAAQABAAAAAAAAAAAAAQABEAAAABAAAAAAARAAAAAAAAAAAAAAARAAEAAAACAAAAAAARAAIAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAADAAAAAAARAAUAAAABAAAAAAARAAYAAAAOAAAAAAARAAcAAAANAAIAAAARAAgAAAANAAIAAAARAAkAAAANAAIAAAARAAoAAAANAAIAAAARAAsAAAANAAMAAAARAAwAAAADAAAAAAARAA0AAAABAAAAAAARAA4AAAADAAAAAAARAA8AAAAAAAAAAAARABAAAAACAAAAAAARABEAAAAAAAAAAAASAAAAAAADAAAAAAASAAEAAAABAAAAAAASAAIAAAAAAAAAAAASAAMAAAAAAAAAAAASAAQAAAAAAAAAAAASAAUAAAAAAAAAAAASAAYAAAAOAAAAAAASAAcAAAANAAIAAAASAAgAAAANAAIAAAASAAkAAAANAAIAAAASAAoAAAANAAIAAAASAAsAAAANAAMAAAASAAwAAAACAAAAAAASAA0AAAAAAAAAAAASAA4AAAACAAAAAAASAA8AAAAAAAAAAAASABAAAAAAAAAAAAASABEAAAAAAAAAAAATAAAAAAAAAAAAAAATAAEAAAAAAAAAAAATAAIAAAAAAAAAAAATAAMAAAABAAAAAAATAAQAAAADAAAAAAATAAUAAAAAAAAAAAATAAYAAAAPAAAAAAATAAcAAAAPAAIAAAATAAgAAAAPAAIAAAATAAkAAAAPAAIAAAATAAoAAAAPAAIAAAATAAsAAAAPAAMAAAATAAwAAAAAAAAAAAATAA0AAAACAAAAAAATAA4AAAAAAAAAAAATAA8AAAAAAAAAAAATABAAAAACAAAAAAATABEAAAAAAAAAAAAUAAAAAAABAAAAAAAUAAEAAAABAAAAAAAUAAIAAAACAAAAAAAUAAMAAAABAAAAAAAUAAQAAAAAAAAAAAAUAAUAAAAAAAAAAAAUAAYAAAAAAAAAAAAUAAcAAAAAAAAAAAAUAAgAAAADAAAAAAAUAAkAAAAAAAAAAAAUAAoAAAAAAAAAAAAUAAsAAAAAAAAAAAAUAAwAAAAAAAAAAAAUAA0AAAACAAAAAAAUAA4AAAAAAAAAAAAUAA8AAAAAAAAAAAAUABAAAAABAAAAAAAUABEAAAABAAAAAAAVAAAAAAAAAAAAAAAVAAEAAAAAAAAAAAAVAAIAAAAAAAAAAAAVAAMAAAAAAAAAAAAVAAQAAAABAAEAAAAVAAUAAAACAAAAAAAVAAYAAAACAAAAAAAVAAcAAAACAAAAAAAVAAgAAAAAAAAAAAAVAAkAAAADAAAAAAAVAAoAAAAAAAAAAAAVAAsAAAACAAAAAAAVAAwAAAAAAAAAAAAVAA0AAAACAAAAAAAVAA4AAAAAAAAAAAAVAA8AAAADAAAAAAAVABAAAAABAAEAAAAVABEAAAAAAAAAAAAWAAAAAAACAAAAAAAWAAEAAAADAAAAAAAWAAIAAAAAAAAAAAAWAAMAAAABAAEAAAAWAAQAAAADAAAAAAAWAAUAAAAAAAAAAAAWAAYAAAAAAAAAAAAWAAcAAAAAAAAAAAAWAAgAAAAAAAAAAAAWAAkAAAABAAAAAAAWAAoAAAADAAAAAAAWAAsAAAACAAAAAAAWAAwAAAADAAAAAAAWAA0AAAACAAAAAAAWAA4AAAACAAAAAAAWAA8AAAABAAEAAAAWABAAAAAAAAAAAAAWABEAAAAAAAAAAAAXAAAAAAAAAAAAAAAXAAEAAAAAAAAAAAAXAAIAAAABAAAAAAAXAAMAAAACAAAAAAAXAAQAAAADAAAAAAAXAAUAAAAAAAAAAAAXAAYAAAAAAAAAAAAXAAcAAAAAAAAAAAAXAAgAAAAAAAAAAAAXAAkAAAACAAAAAAAXAAoAAAAAAAAAAAAXAAsAAAAAAAAAAAAXAAwAAAAAAAAAAAAXAA0AAAAAAAAAAAAXAA4AAAAAAAAAAAAXAA8AAAACAAAAAAAXABAAAAAAAAAAAAAXABEAAAADAAAAAAA=")
+script = ExtResource("map_script")
 
-[node name="PlayerSpawn" parent="." unique_id=1338848464 instance=ExtResource("3_tek06")]
-position = Vector2(247, 160)
+[node name="Walls" type="TileMapLayer" parent="."]
+z_index = -1
+tile_set = ExtResource("grass")
+tile_map_data = PackedByteArray("AAAAAAAAAAAKAAQAAAAAAAEAAAAKAAUAAAAAAAIAAAAKAAUAAAAAAAMAAAAKAAUAAAAAAAQAAAAKAAUAAAAAAAUAAAAKAAUAAAAAAAYAAAAKAAUAAAAAAAcAAAAKAAUAAAAAAAgAAAAKAAUAAAAAAAkAAAAKAAUAAAAAAAoAAAAKAAUAAAAAAAsAAAAKAAUAAAAAAAwAAAAKAAUAAAAAAA0AAAAKAAUAAAAAAA4AAAAKAAUAAAAAAA8AAAAKAAUAAAAAABAAAAAKAAUAAAAAABEAAAAKAAcAAAABAAAAAAALAAQAAAABABEAAAAMAAcAAAACAAAAAAALAAQAAAACABEAAAAMAAcAAAADAAAAAAALAAQAAAADABEAAAAMAAcAAAAEAAAAAAALAAQAAAAEABEAAAAMAAcAAAAFAAAAAAALAAQAAAAFABEAAAAMAAcAAAAGAAAAAAALAAQAAAAGABEAAAAMAAcAAAAHAAAAAAALAAQAAAAHABEAAAAMAAcAAAAIAAAAAAALAAQAAAAIABEAAAAMAAcAAAAJAAAAAAAOAAQAAAAJABEAAAAMAAcAAAAKABEAAAAMAAcAAAALABEAAAAMAAcAAAAMABEAAAAMAAcAAAANAAAAAAAKAAQAAAANABEAAAAMAAcAAAAOAAAAAAALAAQAAAAOABEAAAAMAAcAAAAPAAAAAAALAAQAAAAPABEAAAAMAAcAAAAQAAAAAAALAAQAAAAQABEAAAAMAAcAAAARAAAAAAALAAQAAAARABEAAAAMAAcAAAASAAAAAAALAAQAAAASABEAAAAMAAcAAAATAAAAAAALAAQAAAATABEAAAAMAAcAAAAUAAAAAAALAAQAAAAUABEAAAAMAAcAAAAVAAAAAAALAAQAAAAVABEAAAAMAAcAAAAWAAAAAAALAAQAAAAWABEAAAAMAAcAAAAXAAAAAAAOAAQAAAAXAAEAAAAOAAUAAAAXAAIAAAAOAAUAAAAXAAMAAAAOAAUAAAAXAAQAAAAOAAUAAAAXAAUAAAAOAAUAAAAXAAYAAAAOAAUAAAAXAAcAAAAOAAUAAAAXAAgAAAAOAAUAAAAXAAkAAAAOAAUAAAAXAAoAAAAOAAUAAAAXAAsAAAAOAAUAAAAXAAwAAAAOAAUAAAAXAA0AAAAOAAUAAAAXAA4AAAAOAAUAAAAXAA8AAAAOAAUAAAAXABAAAAAOAAUAAAAXABEAAAAOAAcAAAA=")
 
-[node name="Plant" parent="." unique_id=1695913653 instance=ExtResource("2_x70af")]
-position = Vector2(368, 109)
+[node name="PlayerSpawn" parent="." instance=ExtResource("spawn")]
+position = Vector2(368, 432)
 
-[node name="Plant2" parent="." unique_id=23189887 instance=ExtResource("2_x70af")]
-position = Vector2(122, 142)
-
-[node name="Plant3" parent="." unique_id=1497434783 instance=ExtResource("2_x70af")]
-position = Vector2(405, 199)
-
-[node name="Plant4" parent="." unique_id=1846599679 instance=ExtResource("2_x70af")]
-position = Vector2(91, 232)
-
-[node name="Plant5" parent="." unique_id=917993403 instance=ExtResource("2_x70af")]
-position = Vector2(120, 87)
-
-[node name="Plant6" parent="." unique_id=2001788150 instance=ExtResource("2_x70af")]
-position = Vector2(59, 121)
-
-[node name="LevelTransition" parent="." unique_id=1784235356 instance=ExtResource("5_mwxiv")]
-position = Vector2(256, -32)
-level = "uid://i0eupp3rpy7u"
+[node name="ToCrossroads" parent="." instance=ExtResource("exit")]
+position = Vector2(368, 32)
+level = "res://Levels/Area01/01.tscn"
+target_transition_area = "ToCamp"
+center_player = true
+size = 3
 side = 2
 
-[node name="NPC" parent="." unique_id=1181376513 instance=ExtResource("7_icgqb")]
-position = Vector2(162, 208)
-npc_resource = ExtResource("8_jeo2k")
+[node name="Plants" type="Node2D" parent="."]
+y_sort_enabled = true
 
-[node name="NpcBehaviorWander" parent="NPC" unique_id=1105951009 instance=ExtResource("8_ua1y0")]
-wander_range = 3
+[node name="Plant1" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(80, 112)
 
-[node name="DialogInteraction" parent="NPC" unique_id=1033083447 instance=ExtResource("10_r3wde")]
-process_mode = 3
+[node name="Plant2" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(112, 112)
+
+[node name="Plant3" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(144, 112)
+
+[node name="Plant4" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(560, 112)
+
+[node name="Plant5" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(592, 112)
+
+[node name="Plant6" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(624, 112)
+
+[node name="Plant7" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(80, 400)
+
+[node name="Plant8" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(112, 432)
+
+[node name="Plant9" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(624, 432)
+
+[node name="Plant10" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(656, 400)
+
+[node name="Plant11" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(208, 432)
+
+[node name="Plant12" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(528, 432)
+
+[node name="Plant13" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(240, 176)
+
+[node name="Plant14" parent="Plants" instance=ExtResource("plant")]
+position = Vector2(528, 176)
+
+[node name="NPC" parent="." instance=ExtResource("npc")]
+position = Vector2(208, 304)
+script = ExtResource("guide_logic")
+npc_resource = ExtResource("lala")
+return_greeting = "风铃终于又响了。旅人，你把营地的心带回来了。"
+return_reply = "说好的，我记住了回来的路。"
+return_question = "先歇歇吧。想听花的故事，还是再聊聊这次旅程？"
+
+[node name="NpcBehaviorWander" parent="NPC" instance=ExtResource("wander")]
+wander_range = 1
+wander_speed = 12.0
+wander_duration = 0.6
+
+[node name="DialogInteraction" parent="NPC" instance=ExtResource("dialogue")]
 
 [node name="Greeting" type="Node" parent="NPC/DialogInteraction"]
-script = ExtResource("11_isjcn")
-text = "嘘，脚步轻些。我刚把这片花丛哄安静。"
-npc_info = ExtResource("8_jeo2k")
+script = ExtResource("line")
+text = "北风停了，风铃也哑了。听说哥布林把风铃石藏进了北边的遗迹。"
+npc_info = ExtResource("lala")
 
 [node name="PlayerGreeting" type="Node" parent="NPC/DialogInteraction"]
-script = ExtResource("11_isjcn")
-text = "花也会闹脾气？"
-npc_info = ExtResource("12_mxs1d")
+script = ExtResource("line")
+text = "我去找回来。你们有什么线索？"
+npc_info = ExtResource("hero")
 
 [node name="Invitation" type="Node" parent="NPC/DialogInteraction"]
-script = ExtResource("11_isjcn")
-text = "人一着急就挥剑，它们当然不高兴。你来问路，还是看花？"
-npc_info = ExtResource("8_jeo2k")
+script = ExtResource("line")
+text = "先别急，旁边的补给箱是留给过路人的。你想先问什么？"
+npc_info = ExtResource("lala")
 
 [node name="DialogChoice" type="Node" parent="NPC/DialogInteraction"]
-script = ExtResource("16_xiy2e")
+script = ExtResource("choice")
 
-[node name="AskDirections" type="Node" parent="NPC/DialogInteraction/DialogChoice"]
-script = ExtResource("17_j3pfp")
-text = "我想去北边的遗迹。"
+[node name="Branch1" type="Node" parent="NPC/DialogInteraction/DialogChoice"]
+script = ExtResource("branch")
+text = "我该往哪里走？"
 
-[node name="PlayerQuestion" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskDirections"]
-script = ExtResource("11_isjcn")
-text = "我想去北边的遗迹，该从哪里走？"
-npc_info = ExtResource("12_mxs1d")
+[node name="Line1" type="Node" parent="NPC/DialogInteraction/DialogChoice/Branch1"]
+script = ExtResource("line")
+text = "我该从哪里开始？"
+npc_info = ExtResource("hero")
 
-[node name="Directions" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskDirections"]
-script = ExtResource("11_isjcn")
-text = "先沿北边的小路回到岔路，再往北走。洛恩巡路时常望着那边。"
-npc_info = ExtResource("8_jeo2k")
+[node name="Line2" type="Node" parent="NPC/DialogInteraction/DialogChoice/Branch1"]
+script = ExtResource("line")
+text = "从营地北口出去，沿土路一直向北，就能看到骷髅洞口。"
+npc_info = ExtResource("lala")
 
-[node name="PlayerConcern" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskDirections"]
-script = ExtResource("11_isjcn")
-text = "他在担心什么？"
-npc_info = ExtResource("12_mxs1d")
+[node name="Line3" type="Node" parent="NPC/DialogInteraction/DialogChoice/Branch1"]
+script = ExtResource("line")
+text = "岔路东边有哥布林营地，藏着补给；不是必经之路。"
+npc_info = ExtResource("lala")
 
-[node name="Farewell" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskDirections"]
-script = ExtResource("11_isjcn")
-text = "他嘴上只说路不好走。真想知道，就亲自问他吧。"
-npc_info = ExtResource("8_jeo2k")
+[node name="Line4" type="Node" parent="NPC/DialogInteraction/DialogChoice/Branch1"]
+script = ExtResource("line")
+text = "我会量力而行，找到风铃石就回来。"
+npc_info = ExtResource("hero")
 
-[node name="AskFlowers" type="Node" parent="NPC/DialogInteraction/DialogChoice"]
-script = ExtResource("17_j3pfp")
-text = "我想听听花的故事。"
+[node name="Branch2" type="Node" parent="NPC/DialogInteraction/DialogChoice"]
+script = ExtResource("branch")
+text = "有什么旅行建议？"
 
-[node name="PlayerQuestion" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers"]
-script = ExtResource("11_isjcn")
-text = "这些花有什么特别的？"
-npc_info = ExtResource("12_mxs1d")
+[node name="Line1" type="Node" parent="NPC/DialogInteraction/DialogChoice/Branch2"]
+script = ExtResource("line")
+text = "路上要注意些什么？"
+npc_info = ExtResource("hero")
 
-[node name="FlowerStory" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers"]
-script = ExtResource("11_isjcn")
-text = "去年风大，它们全倒了。今年却又开了，一朵也没跟我商量。"
-npc_info = ExtResource("8_jeo2k")
+[node name="Line2" type="Node" parent="NPC/DialogInteraction/DialogChoice/Branch2"]
+script = ExtResource("line")
+text = "WASD 走路，J 挥剑，K 交谈或开箱。Esc 打开背包，选药水可以恢复体力。"
+npc_info = ExtResource("lala")
 
-[node name="PlayerThought" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers"]
-script = ExtResource("11_isjcn")
-text = "听起来，它们比我勇敢。"
-npc_info = ExtResource("12_mxs1d")
+[node name="Line3" type="Node" parent="NPC/DialogInteraction/DialogChoice/Branch2"]
+script = ExtResource("line")
+text = "别把花丛当敌人。先拿好补给，再去问洛恩遗迹里的机关。"
+npc_info = ExtResource("lala")
 
-[node name="Question" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers"]
-script = ExtResource("11_isjcn")
-text = "勇敢也不一定要往危险里走。你觉得呢？"
-npc_info = ExtResource("8_jeo2k")
+[node name="Line4" type="Node" parent="NPC/DialogInteraction/DialogChoice/Branch2"]
+script = ExtResource("line")
+text = "好。我把剑收好，先听他说完。"
+npc_info = ExtResource("hero")
 
-[node name="ChoosePace" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers"]
-script = ExtResource("16_xiy2e")
+[node name="NPC2" parent="." instance=ExtResource("npc")]
+position = Vector2(552, 280)
+script = ExtResource("guide_logic")
+npc_resource = ExtResource("loren")
+return_greeting = "你做到了。石门后面的回声，终于变成风铃声了。"
+return_reply = "你的机关提示帮了大忙。"
+return_question = "这段路有你走过，我也能放心些。还有什么想问？"
 
-[node name="GoExplore" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace"]
-script = ExtResource("17_j3pfp")
-text = "我还是想去看看。"
+[node name="NpcBehaviorPatrol" parent="NPC2" instance=ExtResource("patrol")]
+walk_speed = 16.0
 
-[node name="PlayerDecision" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/GoExplore"]
-script = ExtResource("11_isjcn")
-text = "我还是想去看看。不过，这次会看清脚下。"
-npc_info = ExtResource("12_mxs1d")
-
-[node name="Farewell" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/GoExplore"]
-script = ExtResource("11_isjcn")
-text = "那就替我记住回来的路。等花再开，你还得来听我唠叨。"
-npc_info = ExtResource("8_jeo2k")
-
-[node name="PlayerFarewell" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/GoExplore"]
-script = ExtResource("11_isjcn")
-text = "一言为定。"
-npc_info = ExtResource("12_mxs1d")
-
-[node name="TakeItSlow" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace"]
-script = ExtResource("17_j3pfp")
-text = "今天先慢慢走。"
-
-[node name="PlayerDecision" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/TakeItSlow"]
-script = ExtResource("11_isjcn")
-text = "今天先慢慢走，免得错过路边的花。"
-npc_info = ExtResource("12_mxs1d")
-
-[node name="Farewell" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/TakeItSlow"]
-script = ExtResource("11_isjcn")
-text = "这就对了。赶路的人那么多，总得有人看看它们。"
-npc_info = ExtResource("8_jeo2k")
-
-[node name="PlayerFarewell" type="Node" parent="NPC/DialogInteraction/DialogChoice/AskFlowers/ChoosePace/TakeItSlow"]
-script = ExtResource("11_isjcn")
-text = "那我先把剑收好。"
-npc_info = ExtResource("12_mxs1d")
-
-[node name="NPC2" parent="." unique_id=1590616122 instance=ExtResource("7_icgqb")]
-position = Vector2(352, 229)
-npc_resource = ExtResource("10_krbdk")
-
-[node name="NpcBehaviorPatrol" parent="NPC2" unique_id=24343594 instance=ExtResource("11_sci0f")]
-
-[node name="PatrolLocation" parent="NPC2/NpcBehaviorPatrol" unique_id=1396946035 instance=ExtResource("12_r3wde")]
-modulate = Color(1, 0, 0, 1)
-position = Vector2(1, -2)
-
-[node name="PatrolLocation2" parent="NPC2/NpcBehaviorPatrol" unique_id=88560733 instance=ExtResource("12_r3wde")]
-modulate = Color(1, 1, 0, 1)
-position = Vector2(67, -69)
+[node name="PatrolLocation1" parent="NPC2/NpcBehaviorPatrol" instance=ExtResource("waypoint")]
+position = Vector2(0, 0)
 wait_time = 1.0
 
-[node name="PatrolLocation3" parent="NPC2/NpcBehaviorPatrol" unique_id=1100044831 instance=ExtResource("12_r3wde")]
-modulate = Color(0, 1, 0, 1)
-position = Vector2(-19, -96)
+[node name="PatrolLocation2" parent="NPC2/NpcBehaviorPatrol" instance=ExtResource("waypoint")]
+position = Vector2(40, 0)
 wait_time = 1.0
 
-[node name="PatrolLocation4" parent="NPC2/NpcBehaviorPatrol" unique_id=1538592374 instance=ExtResource("12_r3wde")]
-modulate = Color(0, 1, 1, 1)
-position = Vector2(-68, -29)
+[node name="PatrolLocation3" parent="NPC2/NpcBehaviorPatrol" instance=ExtResource("waypoint")]
+position = Vector2(40, 56)
 wait_time = 1.0
 
-[node name="DialogInteraction" parent="NPC2" unique_id=688695089 instance=ExtResource("10_r3wde")]
+[node name="PatrolLocation4" parent="NPC2/NpcBehaviorPatrol" instance=ExtResource("waypoint")]
+position = Vector2(0, 56)
+wait_time = 1.0
+
+[node name="DialogInteraction" parent="NPC2" instance=ExtResource("dialogue")]
 
 [node name="Greeting" type="Node" parent="NPC2/DialogInteraction"]
-script = ExtResource("11_isjcn")
-text = "停一下。北边的路有动静，你准备往哪儿走？"
-npc_info = ExtResource("10_krbdk")
+script = ExtResource("line")
+text = "我守着营地，你替我们去看看遗迹。那里有锁，也有不用钥匙的门。"
+npc_info = ExtResource("loren")
 
 [node name="PlayerGreeting" type="Node" parent="NPC2/DialogInteraction"]
-script = ExtResource("11_isjcn")
-text = "还没决定。你一直在这里巡路？"
-npc_info = ExtResource("12_mxs1d")
+script = ExtResource("line")
+text = "拉拉说，风铃石就在里面。"
+npc_info = ExtResource("hero")
 
 [node name="Invitation" type="Node" parent="NPC2/DialogInteraction"]
-script = ExtResource("11_isjcn")
-text = "走完这一圈，才知道哪处脚印是新添的。你想问什么？"
-npc_info = ExtResource("10_krbdk")
+script = ExtResource("line")
+text = "记住：入口踩板，中庭找钥匙，最后让两块石板同时沉下去。"
+npc_info = ExtResource("loren")
 
 [node name="DialogChoice" type="Node" parent="NPC2/DialogInteraction"]
-script = ExtResource("16_xiy2e")
+script = ExtResource("choice")
 
-[node name="AskRuins" type="Node" parent="NPC2/DialogInteraction/DialogChoice"]
-script = ExtResource("17_j3pfp")
-text = "遗迹里要留意什么？"
+[node name="Branch1" type="Node" parent="NPC2/DialogInteraction/DialogChoice"]
+script = ExtResource("branch")
+text = "机关怎么解？"
 
-[node name="PlayerQuestion" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins"]
-script = ExtResource("11_isjcn")
-text = "如果我进遗迹，有什么要留意的？"
-npc_info = ExtResource("12_mxs1d")
+[node name="Line1" type="Node" parent="NPC2/DialogInteraction/DialogChoice/Branch1"]
+script = ExtResource("line")
+text = "两块石板，要两个人吗？"
+npc_info = ExtResource("hero")
 
-[node name="Advice" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins"]
-script = ExtResource("11_isjcn")
-text = "别只盯着门。地上的踏板、能推的石像，往往才是开路的办法。"
-npc_info = ExtResource("10_krbdk")
+[node name="Line2" type="Node" parent="NPC2/DialogInteraction/DialogChoice/Branch1"]
+script = ExtResource("line")
+text = "不用。迎着石像一直走就能推它，让石像替你压住一块。"
+npc_info = ExtResource("loren")
 
-[node name="PlayerThought" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins"]
-script = ExtResource("11_isjcn")
-text = "看来不是什么都能用剑解决。"
-npc_info = ExtResource("12_mxs1d")
+[node name="Line3" type="Node" parent="NPC2/DialogInteraction/DialogChoice/Branch1"]
+script = ExtResource("line")
+text = "宝库有两尊石像。推错了就踩南边的红色复位板，可以重新来。"
+npc_info = ExtResource("loren")
 
-[node name="Question" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins"]
-script = ExtResource("11_isjcn")
-text = "能平安回来，比走得快重要。你准备好了？"
-npc_info = ExtResource("10_krbdk")
+[node name="Line4" type="Node" parent="NPC2/DialogInteraction/DialogChoice/Branch1"]
+script = ExtResource("line")
+text = "石像留在板上，我就能腾出手了。"
+npc_info = ExtResource("hero")
 
-[node name="ChoosePreparation" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins"]
-script = ExtResource("16_xiy2e")
+[node name="Branch2" type="Node" parent="NPC2/DialogInteraction/DialogChoice"]
+script = ExtResource("branch")
+text = "钥匙在哪里？"
 
-[node name="ReadyToGo" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation"]
-script = ExtResource("17_j3pfp")
-text = "我准备好了。"
+[node name="Line1" type="Node" parent="NPC2/DialogInteraction/DialogChoice/Branch2"]
+script = ExtResource("line")
+text = "那把钥匙去哪里找？"
+npc_info = ExtResource("hero")
 
-[node name="PlayerDecision" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/ReadyToGo"]
-script = ExtResource("11_isjcn")
-text = "准备好了。我会先观察，再动手。"
-npc_info = ExtResource("12_mxs1d")
+[node name="Line2" type="Node" parent="NPC2/DialogInteraction/DialogChoice/Branch2"]
+script = ExtResource("line")
+text = "进了中庭先向东。击败侧室里的哥布林和史莱姆，铁栏后的箱子里有钥匙。"
+npc_info = ExtResource("loren")
 
-[node name="Farewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/ReadyToGo"]
-script = ExtResource("11_isjcn")
-text = "很好。真遇到走不通的路，就退回来重新看看。"
-npc_info = ExtResource("10_krbdk")
+[node name="Line3" type="Node" parent="NPC2/DialogInteraction/DialogChoice/Branch2"]
+script = ExtResource("line")
+text = "带钥匙回中庭，走近北边木门按 K。最深处还要清除守卫、同时压住双板。"
+npc_info = ExtResource("loren")
 
-[node name="PlayerFarewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/ReadyToGo"]
-script = ExtResource("11_isjcn")
-text = "回来的时候，我给你讲里面的见闻。"
-npc_info = ExtResource("12_mxs1d")
+[node name="Line4" type="Node" parent="NPC2/DialogInteraction/DialogChoice/Branch2"]
+script = ExtResource("line")
+text = "先东边拿钥匙，再去北边宝库。我记住了。"
+npc_info = ExtResource("hero")
 
-[node name="PracticeFirst" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation"]
-script = ExtResource("17_j3pfp")
-text = "我先在附近练练。"
+[node name="CampSupplies" parent="." instance=ExtResource("chest")]
+position = Vector2(304, 304)
+item_data = ExtResource("potion")
+quantity = 3
 
-[node name="PlayerDecision" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/PracticeFirst"]
-script = ExtResource("11_isjcn")
-text = "我先在附近练练，熟悉剑和脚步。"
-npc_info = ExtResource("12_mxs1d")
+[node name="SuppliesHint" type="Label" parent="."]
+offset_left = 204.0
+offset_top = 335.0
+offset_bottom = 355.0
+z_index = 2
+text = "补给箱 · K"
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.95, 0.88, 0.64, 1)
+theme_override_colors/font_shadow_color = Color(0.06, 0.09, 0.1, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+offset_right = 404.0
+horizontal_alignment = 1
+mouse_filter = 2
 
-[node name="Farewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/PracticeFirst"]
-script = ExtResource("11_isjcn")
-text = "明智。别把花丛当靶子，拉拉会追着你念一整天。"
-npc_info = ExtResource("10_krbdk")
+[node name="CampExitHint" type="Label" parent="."]
+offset_left = 252.0
+offset_top = 76.0
+offset_bottom = 96.0
+z_index = 2
+text = "↑ 风铃岔路"
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.95, 0.88, 0.64, 1)
+theme_override_colors/font_shadow_color = Color(0.06, 0.09, 0.1, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+offset_right = 452.0
+horizontal_alignment = 1
+mouse_filter = 2
 
-[node name="PlayerFarewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskRuins/ChoosePreparation/PracticeFirst"]
-script = ExtResource("11_isjcn")
-text = "那我可不想领教。"
-npc_info = ExtResource("12_mxs1d")
-
-[node name="AskPatrol" type="Node" parent="NPC2/DialogInteraction/DialogChoice"]
-script = ExtResource("17_j3pfp")
-text = "为什么不歇一会儿？"
-
-[node name="PlayerQuestion" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskPatrol"]
-script = ExtResource("11_isjcn")
-text = "你一直绕圈，不累吗？"
-npc_info = ExtResource("12_mxs1d")
-
-[node name="PatrolStory" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskPatrol"]
-script = ExtResource("11_isjcn")
-text = "累。但我多走一圈，路过的人就能少担心一点。"
-npc_info = ExtResource("10_krbdk")
-
-[node name="PlayerConcern" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskPatrol"]
-script = ExtResource("11_isjcn")
-text = "拉拉也知道你这么想？"
-npc_info = ExtResource("12_mxs1d")
-
-[node name="Farewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskPatrol"]
-script = ExtResource("11_isjcn")
-text = "她只说我把小路走窄了。等你回来，也替我看看这条路吧。"
-npc_info = ExtResource("10_krbdk")
-
-[node name="PlayerFarewell" type="Node" parent="NPC2/DialogInteraction/DialogChoice/AskPatrol"]
-script = ExtResource("11_isjcn")
-text = "好。到时换你听我的脚步声。"
-npc_info = ExtResource("12_mxs1d")
+[node name="Controls" type="Label" parent="."]
+offset_left = 64
+offset_top = 486.0
+offset_bottom = 506.0
+z_index = 2
+text = "WASD 移动  ·  J 攻击  ·  K 互动  ·  Esc 背包"
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.95, 0.88, 0.64, 1)
+theme_override_colors/font_shadow_color = Color(0.06, 0.09, 0.1, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+offset_right = 704
+horizontal_alignment = 1
+mouse_filter = 2

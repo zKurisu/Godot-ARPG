@@ -2,6 +2,10 @@
 class_name TreatureChest
 extends Node2D
 
+signal opened
+
+@export var enabled: bool = true
+
 @export var item_data: ItemData:
 	set = _set_item_data
 
@@ -38,16 +42,17 @@ func set_chest_state() -> void:
 
 
 func player_interact() -> void:
-	if is_open == true:
+	if is_open or not enabled:
+		return
+	if item_data == null or quantity <= 0:
+		push_error("Chest has no reward: ", name)
+		return
+	if not PlayerManager.INVENTORY_DATA.add_item(item_data, quantity):
 		return
 	is_open = true
 	is_open_data.set_value()
 	animation_player.play("open_chest")
-	if item_data and quantity > 0:
-		PlayerManager.INVENTORY_DATA.add_item(item_data, quantity)
-	else:
-		printerr("No Items in Chest!")
-		push_error("No Items in Chest! Chest Name: ", name)
+	opened.emit()
 
 
 func _on_area_entered(_a: Area2D) -> void:

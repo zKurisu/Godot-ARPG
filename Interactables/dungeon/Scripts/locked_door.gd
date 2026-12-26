@@ -24,11 +24,12 @@ func _ready() -> void:
 
 
 func open_door() -> void:
-	if key_item == null:
+	if is_open or key_item == null:
 		return
 	var door_unlocked = PlayerManager.INVENTORY_DATA.use_item(key_item)
 
 	if door_unlocked:
+		is_open = true
 		animation_player.play("open_door")
 		audio.stream = open_audio
 		is_open_data.set_value()

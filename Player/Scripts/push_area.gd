@@ -6,6 +6,12 @@ func _ready() -> void:
 	body_exited.connect(_on_body_exited)
 
 
+func _physics_process(_delta: float) -> void:
+	for body in get_overlapping_bodies():
+		if body is PushableStatue:
+			body.push_direction = PlayerManager.player.direction
+
+
 func _on_body_entered(_b: Node2D) -> void:
 	if _b is PushableStatue:
 		_b.push_direction = PlayerManager.player.direction

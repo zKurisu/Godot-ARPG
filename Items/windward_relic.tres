@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" uid="uid://dhdsa1q7y1d1q" path="res://Items/Scripts/item_data.gd" id="1_5ujwg"]
+[ext_resource type="Script" uid="uid://f6heof4penh1" path="res://Items/item_effects/item_effect.gd" id="1_yq8b3"]
+[ext_resource type="Texture2D" uid="uid://xv7vbfodkwkx" path="res://Items/Sprites/items.png" id="2_kvxp5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gqhqt"]
+atlas = ExtResource("2_kvxp5")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+script = ExtResource("1_5ujwg")
+name = "风铃石"
+description = "让风铃营地重新响起铃声的石头。带回去交给拉拉与洛恩。"
+texture = SubResource("AtlasTexture_gqhqt")
+metadata/_custom_type_script = "uid://dk26mo3s51sr3"

@@ -28,13 +28,13 @@ func enter() -> void:
 	_timer = state_aggro_duration
 	enemy.update_animation(anim_name)
 	if attack_area:
-		attack_area.monitoring = true
+		attack_area.set_deferred("monitoring", true)
 
 
 ## What happens when the enemy exits this State?
 func exit() -> void:
 	if attack_area:
-		attack_area.monitoring = false
+		attack_area.set_deferred("monitoring", false)
 	_can_see_player = false
 
 

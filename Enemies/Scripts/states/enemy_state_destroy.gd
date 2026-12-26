@@ -57,7 +57,7 @@ func physics(_delta: float) -> EnemyState:
 func disable_hit_box() -> void:
 	var hit_box: HitBox = enemy.get_node_or_null("HitBox")
 	if hit_box:
-		hit_box.monitoring = false
+		hit_box.set_deferred("monitoring", false)
 
 
 func drop_items() -> void:
